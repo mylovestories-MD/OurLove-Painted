@@ -331,9 +331,6 @@ h1, h2, h3, .mono { font-family: var(--mono); font-weight: 300; letter-spacing: 
 .pl-task .pl-x { margin-top: .2rem; }
 
 /* question marks + photos */
-.pl-q { flex: 0 0 auto; width: 1.5rem; height: 1.5rem; margin-top: .1rem; padding: 0; border: 1px solid var(--rule); border-radius: 50%; background: transparent; color: var(--muted); font: 600 .8rem/1 var(--serif); cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
-.pl-q:hover, .pl-q:focus-visible { color: var(--accent); border-color: var(--accent); outline: none; }
-.pl-q.on { background: #8d2c39; border-color: #8d2c39; color: #fbf4ec; }
 .pl-ph { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; margin-top: .7rem; align-items: start; }
 @media (min-width: 640px) { .pl-ph { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .pl-ph figure { margin: 0; display: grid; gap: .4rem; align-content: start; min-width: 0; break-inside: avoid; }
@@ -341,7 +338,7 @@ h1, h2, h3, .mono { font-family: var(--mono); font-weight: 300; letter-spacing: 
 .pl-ph-open img { display: block; width: 100%; height: auto; max-width: 100%; }
 .pl-ph input[type="text"] { font-size: .9rem; }
 .pl-ph-add { display: inline-block; margin-top: .9rem; cursor: pointer; }
-@media print { #planner .pl-q:not(.on), #planner .pl-ph-add { display: none !important; } }
+@media print { #planner .pl-ph-add { display: none !important; } }
 
 /* documents table */
 .pl-doc { display: grid; grid-template-columns: minmax(0, 1fr) 5.2rem 5.2rem; align-items: center; }
@@ -1128,48 +1125,48 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
         h: 'For two partners aged 21 or over. Upload each one as a PDF on IremboGov. Tick a box when the document is ready, or not needed.',
         rows: [['Birth certificate', 'bc', 'Birth certificate'], ['Certificate of being single', 'sg', 'Certificate of being single'], ['National ID or passport', 'id', 'National ID or passport'],
           ['Passport-size photo and ID copy, for the partner without a Rwandan ID', 'ph', 'Photo and ID copy'], ['Divorce or widow / widower certificate, if applicable', 'dv', 'Divorce / widow certificate']],
-        items: [['ad8', 'Scan every document as a PDF'], ['ad9', 'Choose two witnesses for each spouse and note their IDs']] },
+        items: [['ad8', 'Scanned every document as a PDF?'], ['ad9', 'Chosen two witnesses for each spouse and noted their IDs?']] },
       { id: 'abroad', t: 'One in Rwanda, one abroad', ic: 'globe', kind: 'abroad', items: [
-        ['ab1', 'Confirm with the sector that one partner living abroad is accepted'],
-        ['ab2', 'Decide the route: travel home, or a Rwandan embassy ceremony'],
-        ['ab3', 'Ask whether the partner abroad must attend in person, and get the answer in writing'],
-        ['ab4', 'Check whether documents issued abroad need legalisation or translation'],
-        ['ab5', 'Match the travel dates of the partner abroad to the booked day']] },
+        ['ab1', 'Confirmed with the sector that one partner living abroad is accepted?'],
+        ['ab2', 'Decided the route: travel home, or a Rwandan embassy ceremony?'],
+        ['ab3', 'Asked whether the partner abroad must attend in person, and got the answer in writing?'],
+        ['ab4', 'Checked whether documents issued abroad need legalisation or translation?'],
+        ['ab5', 'Matched the travel dates of the partner abroad to the booked day?']] },
       { id: 'booking', t: 'Sector available and date booking', ic: 'cal', kind: 'steps', w: 'full',
         h: 'Thursday is the official marriage day and is free. Any other day costs 50,000 RWF.', items: [
-        ['sb1', 'Choose the sector (the residence or domicile of at least one of you)'],
-        ['sb2', 'Contact the civil registrar and ask which dates are available'],
-        ['sb3', 'Pick the date and enter it at the top of this page'],
-        ['sb4', 'File the Marriage Declaration on IremboGov at least 23 days before the date'],
-        ['sb5', 'Pay the billing number, if the day is not a Thursday'],
-        ['sb6', 'Receive the appointment date by SMS or email'],
-        ['sb7', 'Attend the appointment with both IDs and all four witnesses'],
-        ['sb8', 'Confirm the final date and time with the sector']] }
+        ['sb1', 'Chosen the sector (the residence or domicile of at least one of you)?'],
+        ['sb2', 'Contacted the civil registrar and asked which dates are available?'],
+        ['sb3', 'Picked the date and entered it at the top of this page?'],
+        ['sb4', 'Filed the Marriage Declaration on IremboGov at least 23 days before the date?'],
+        ['sb5', 'Paid the billing number, if the day is not a Thursday?'],
+        ['sb6', 'Received the appointment date by SMS or email?'],
+        ['sb7', 'Attended the appointment with both IDs and all four witnesses?'],
+        ['sb8', 'Confirmed the final date and time with the sector?']] }
     ],
     ceremony: [
       { id: 'people', t: 'People attending', ic: 'users', kind: 'people', w: 'full', h: 'Bonheur’s side and Divine’s side.', items: [
-        ['c1', 'Draft Bonheur’s guest list'], ['c2', 'Draft Divine’s guest list'], ['c3', 'Agree the total number of guests'], ['c4', 'Send invitations and collect confirmations']] },
-      { id: 'mc', t: 'MC', ic: 'mic', kind: 'list', items: [['m1', 'Choose the MC'], ['m2', 'Confirm the MC is free on the day'], ['m3', 'Share the agenda with the MC']] },
+        ['c1', 'Drafted Bonheur’s guest list?'], ['c2', 'Drafted Divine’s guest list?'], ['c3', 'Agreed the total number of guests?'], ['c4', 'Sent invitations and collected confirmations?']] },
+      { id: 'mc', t: 'MC', ic: 'mic', kind: 'list', items: [['m1', 'Chosen the MC?'], ['m2', 'Confirmed the MC is free on the day?'], ['m3', 'Shared the agenda with the MC?']] },
       { id: 'event', t: 'Ceremony event details', ic: 'spark', kind: 'list', items: [
-        ['e1', 'Decide what happens at the sector and what follows at the venue'], ['e2', 'Plan the ring exchange, speeches and toasts'],
-        ['e3', 'Choose the colours, flowers and decor'], ['e4', 'Tell guests the dress code and arrival time']] },
+        ['e1', 'Decided what happens at the sector and what follows at the venue?'], ['e2', 'Planned the ring exchange, speeches and toasts?'],
+        ['e3', 'Chosen the colours, flowers and decor?'], ['e4', 'Told guests the dress code and arrival time?']] },
       { id: 'catering', t: 'Catering services', ic: 'food', kind: 'list', items: [
-        ['k1', 'Collect quotes from caterers'], ['k2', 'Choose the menu, drinks and cake'], ['k3', 'Confirm the headcount, delivery time and deposit']] },
+        ['k1', 'Collected quotes from caterers?'], ['k2', 'Chosen the menu, drinks and cake?'], ['k3', 'Confirmed the headcount, delivery time and deposit?']] },
       { id: 'venue', t: 'Venue', ic: 'pin', kind: 'list', items: [
-        ['v1', 'Shortlist venues for the reception'], ['v2', 'Visit and compare them'], ['v3', 'Book the venue and pay the deposit'], ['v4', 'Confirm set-up time, seating and sound']] },
+        ['v1', 'Shortlisted venues for the reception?'], ['v2', 'Visited and compared them?'], ['v3', 'Booked the venue and paid the deposit?'], ['v4', 'Confirmed set-up time, seating and sound?']] },
       { id: 'photo', t: 'Cameraman and photoshoot', ic: 'cam', kind: 'list', items: [
-        ['p1', 'Book the cameraman / photographer'], ['p2', 'Choose the photoshoot location'], ['p3', 'Fix the photoshoot date and time'], ['p4', 'List the family and group photos you want']] },
+        ['p1', 'Booked the cameraman / photographer?'], ['p2', 'Chosen the photoshoot location?'], ['p3', 'Fixed the photoshoot date and time?'], ['p4', 'Listed the family and group photos you want?']] },
       { id: 'transport', t: 'Transport', ic: 'car', kind: 'list', items: [
-        ['t1', 'Arrange transport for the couple'], ['t2', 'Arrange transport for family and guests'],
-        ['t3', 'Plan the airport pick-up for the partner arriving from abroad'], ['t4', 'Confirm drivers, routes and times']] },
+        ['t1', 'Arranged transport for the couple?'], ['t2', 'Arranged transport for family and guests?'],
+        ['t3', 'Planned the airport pick-up for the partner arriving from abroad?'], ['t4', 'Confirmed drivers, routes and times?']] },
       { id: 'agenda', t: 'Agenda', ic: 'clock', kind: 'agenda', w: 'full', h: 'A first draft to adjust once the sector confirms the time. Items sort by time.', items: [
-        ['g1', 'Finalise the agenda'], ['g2', 'Share it with family, the MC and the providers']] }
+        ['g1', 'Finalised the agenda?'], ['g2', 'Shared it with family, the MC and the providers?']] }
     ],
     outfits: [
       { id: 'dress', t: 'Dress', ic: 'dress', kind: 'outfit', items: [
-        ['o1', 'Choose the dress'], ['o2', 'Take measurements and book fittings'], ['o3', 'Confirm shoes, veil and accessories'], ['o4', 'Collect the dress']] },
+        ['o1', 'Chosen the dress?'], ['o2', 'Taken measurements and booked fittings?'], ['o3', 'Confirmed shoes, veil and accessories?'], ['o4', 'Collected the dress?']] },
       { id: 'suit', t: 'Suit', ic: 'suit', kind: 'outfit', items: [
-        ['u1', 'Choose the suit'], ['u2', 'Take measurements and book fittings'], ['u3', 'Confirm shirt, tie, shoes and accessories'], ['u4', 'Collect the suit']] }
+        ['u1', 'Chosen the suit?'], ['u2', 'Taken measurements and booked fittings?'], ['u3', 'Confirmed shirt, tie, shoes and accessories?'], ['u4', 'Collected the suit?']] }
     ]
   };
   function defAgenda() {
@@ -1199,7 +1196,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
       done: obj(s.done), removed: obj(s.removed),
       custom: { admin: arr(c.admin), ceremony: arr(c.ceremony), outfits: arr(c.outfits) },
       groups: { admin: arr(g.admin), ceremony: arr(g.ceremony), outfits: arr(g.outfits) },
-      guests: arr(s.guests), options: arr(s.options), q: obj(s.q), photos: arr(s.photos),
+      guests: arr(s.guests), options: arr(s.options), photos: arr(s.photos),
       agenda: Array.isArray(s.agenda) ? s.agenda : defAgenda(),
       expenses: Array.isArray(s.expenses) ? s.expenses : defExpenses(),
       providers: Array.isArray(s.providers) ? s.providers : defProviders(),
@@ -1386,16 +1383,15 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
   /* ---------- pieces ---------- */
   function taskRow(t, sec) {
     var d = isDone(t);
-    return '<div class="pl-task' + (d ? ' done' : '') + '"><input type="checkbox" data-check="' + esc(t.id) + '"' + (d ? ' checked' : '') + ' aria-label="' + esc(t.t) + '"><span class="nm">' + esc(t.t) + '</span>' + qBtn(t.id) + '<button type="button" class="pl-x" data-rm="' + esc(t.id) + '" data-sec="' + sec + '" aria-label="Remove ' + esc(t.t) + '">Remove</button></div>';
+    return '<div class="pl-task' + (d ? ' done' : '') + '"><input type="checkbox" data-check="' + esc(t.id) + '"' + (d ? ' checked' : '') + ' aria-label="' + esc(t.t) + '"><span class="nm">' + esc(t.t) + '</span><button type="button" class="pl-x" data-rm="' + esc(t.id) + '" data-sec="' + sec + '" aria-label="Remove ' + esc(t.t) + '">Remove</button></div>';
   }
-  function qBtn(id) { var on = !!state.q[id]; return '<button type="button" class="pl-q' + (on ? ' on' : '') + '" data-q="' + esc(id) + '" aria-pressed="' + on + '" title="' + (on ? 'Marked as a question to check. Tap to clear' : 'Mark as a question to check') + '" aria-label="Question to check">?</button>'; }
   function tasksHtml(list, sec) { return list.length ? list.map(function (t) { return taskRow(t, sec); }).join('') : ''; }
   function addRow(sec, g) {
-    return '<div class="pl-add"><input type="text" data-keep="add-' + sec + '-' + g.id + '" data-addin="' + sec + ':' + g.id + '" placeholder="Add to ' + esc(g.t) + '" aria-label="Add a task to ' + esc(g.t) + '"><button type="button" class="pl-btn" data-addg="' + sec + ':' + g.id + '">+ Add</button></div>';
+    return '<div class="pl-add"><input type="text" data-keep="add-' + sec + '-' + g.id + '" data-addin="' + sec + ':' + g.id + '" placeholder="Add a question to ' + esc(g.t) + '" aria-label="Add a task to ' + esc(g.t) + '"><button type="button" class="pl-btn" data-addg="' + sec + ':' + g.id + '">+ Add</button></div>';
   }
   function stepsHtml(list, sec) {
     return '<div class="pl-steps">' + list.map(function (t, i) {
-      return '<div class="pl-step"><label><input type="checkbox" data-check="' + esc(t.id) + '"' + (isDone(t) ? ' checked' : '') + '><span class="dot">' + (i + 1) + '</span><span class="nm">' + esc(t.t) + '</span></label>' + qBtn(t.id) + '<button type="button" class="pl-x" data-rm="' + esc(t.id) + '" data-sec="' + sec + '">Remove</button></div>';
+      return '<div class="pl-step"><label><input type="checkbox" data-check="' + esc(t.id) + '"' + (isDone(t) ? ' checked' : '') + '><span class="dot">' + (i + 1) + '</span><span class="nm">' + esc(t.t) + '</span></label><button type="button" class="pl-x" data-rm="' + esc(t.id) + '" data-sec="' + sec + '">Remove</button></div>';
     }).join('') + '</div>';
   }
   function docsHtml(g) {
@@ -1659,9 +1655,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
       if (has('data-rm')) {
         var rid = a('data-rm'), sec = a('data-sec'), ci = state.custom[sec].map(function (c) { return c.id; }).indexOf(rid);
         if (ci > -1) state.custom[sec].splice(ci, 1); else state.removed[rid] = true;
-        delete state.done[rid]; delete state.q[rid]; save(); return;
+        delete state.done[rid]; save(); return;
       }
-      if (has('data-q')) { var qi = a('data-q'); if (state.q[qi]) delete state.q[qi]; else state.q[qi] = true; save(); return; }
       if (has('data-open-photo')) { var pu = photoCache[a('data-open-photo')]; if (pu) window.open(pu, '_blank'); return; }
       if (has('data-rm-photo')) {
         var pi = a('data-rm-photo'); if (!confirm('Remove this photo?')) return;
