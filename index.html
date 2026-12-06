@@ -224,6 +224,303 @@ h1, h2, h3, .mono { font-family: var(--mono); font-weight: 300; letter-spacing: 
 }
 @media (prefers-reduced-motion: reduce) { #talks-vault .flash { animation: none; } #top { transition: none; } }
 
+/* ===== MarriageTalks: Civil Marriage Planning ===== */
+#planner { --pl-card: rgba(27, 26, 24, .035); --pl-top: 70px; max-width: 44rem; margin-inline: auto; padding-bottom: clamp(3rem, 7vw, 5rem); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #planner { --pl-card: rgba(236, 233, 227, .05); } }
+:root[data-theme="dark"] #planner { --pl-card: rgba(236, 233, 227, .05); }
+#planner a { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .22em; text-decoration-thickness: 1px; }
+#planner a:hover { color: var(--accent); }
+#planner svg.ic { width: 1.35rem; height: 1.35rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
+.pl-head { padding-block: clamp(2.2rem, 6vw, 4rem) clamp(1.2rem, 3vw, 2rem); }
+.pl-head h1 { font-size: clamp(2rem, 6vw, 3.6rem); margin: .4rem 0 .6rem; max-width: 22ch; line-height: 1.08; }
+.pl-head p { margin: 0; font-style: italic; color: var(--muted); font-size: 1.25rem; max-width: 34rem; line-height: 1.4; }
+.pl-back { margin: 0 0 1.4rem; display: block; font: 600 .74rem var(--mono); letter-spacing: .06em; color: var(--accent); background: none; border: 0; border-bottom: 1px solid var(--accent); padding: 0 0 .2rem; cursor: pointer; }
+
+/* cards */
+.pl-card { border: 1px solid var(--rule); border-top: 2px solid var(--accent); background: var(--pl-card); border-radius: 2px; padding: 1.1rem 1.2rem 1.25rem; min-width: 0; break-inside: avoid; }
+.pl-card.plain { border-top-color: var(--rule); }
+.pl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; margin-bottom: 1.1rem; align-items: start; }
+.pl-grid > .full { grid-column: 1 / -1; }
+.pl-stack { display: grid; gap: 1.1rem; margin-bottom: 1.1rem; }
+.pl-ch { display: flex; align-items: center; gap: .7rem; }
+.pl-ch .ic { color: var(--accent); }
+.pl-ch h3 { margin: 0; flex: 1; min-width: 0; font: 500 1.05rem var(--mono); letter-spacing: -.02em; line-height: 1.25; }
+.pl-ch .ct { font: 600 .72rem var(--mono); letter-spacing: .08em; color: var(--muted); white-space: nowrap; }
+.pl-mt { height: 3px; background: var(--rule); margin: .75rem 0 .7rem; overflow: hidden; }
+.pl-mt span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #d9707c, #a8454f, #7e2430); transition: width .4s ease; }
+.pl-hint { margin: 0 0 .7rem; font-style: italic; color: var(--muted); font-size: 1.02rem; line-height: 1.5; }
+.pl-sub-h { font: 600 .68rem var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin: 1.2rem 0 .5rem; }
+.pl-lead { margin: 0 0 1.4rem; font-style: italic; color: var(--muted); max-width: 44rem; line-height: 1.5; font-size: 1.1rem; }
+
+/* dashboard */
+.pl-dash { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 1.1rem; }
+.pl-ringcard { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: .6rem; }
+.pl-ring { display: block; width: 8.5rem; height: 8.5rem; }
+.pl-ring .tr { fill: none; stroke: var(--rule); stroke-width: 7; }
+.pl-ring .fg { fill: none; stroke: #a8454f; stroke-width: 7; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; transition: stroke-dashoffset .5s ease; }
+.pl-ring text { font: 300 22px var(--mono); fill: var(--ink); letter-spacing: -1px; }
+.pl-ring.sm { width: 5.4rem; height: 5.4rem; }
+.pl-ring.sm text { font-size: 24px; }
+.pl-day .pl-when { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem 1.4rem; margin-top: .9rem; }
+.pl-day .wide { grid-column: 1 / -1; }
+.pl-count { margin: 1rem 0 0; font-style: italic; color: var(--muted); font-size: 1.02rem; line-height: 1.55; }
+.pl-count b { font-style: normal; font-family: var(--mono); font-weight: 600; font-size: .88rem; color: var(--ink); }
+.pl-count .warn, .warn { color: var(--accent); }
+.pl-mini { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem; }
+.pl-mini .pl-card { padding: .9rem 1rem 1rem; }
+.pl-mini .n { display: block; font: 300 clamp(1.5rem, 4vw, 2.1rem) var(--mono); letter-spacing: -.03em; line-height: 1.15; margin-top: .3rem; overflow-wrap: anywhere; }
+.pl-mini .s { display: block; font: 400 .66rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: .2rem; }
+
+/* inputs */
+#planner .pl-field { display: block; min-width: 0; }
+#planner .pl-field > .label { display: block; }
+#planner input[type="text"], #planner input[type="date"], #planner input[type="time"], #planner input[type="number"], #planner select {
+  width: 100%; min-width: 0; font: 500 .98rem var(--mono); color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--rule);
+  border-radius: 0; padding: .5rem .1rem; outline: none; margin-top: .2rem; -webkit-appearance: none; appearance: none;
+}
+#planner input[type="text"], #planner input[type="date"], #planner input[type="time"] { border-bottom-color: var(--ink); }
+#planner select { border-bottom-color: var(--ink); background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%); background-position: calc(100% - 10px) 55%, calc(100% - 5px) 55%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 1.6rem; }
+#planner select option { background: var(--bg); color: var(--ink); }
+#planner input:focus, #planner select:focus, #planner textarea:focus { border-bottom-color: var(--accent); box-shadow: 0 1px 0 var(--accent); }
+#planner textarea { display: block; width: 100%; margin-top: .4rem; font: 400 1.02rem/1.55 var(--serif); color: var(--ink); background: transparent; border: 1px solid var(--rule); border-radius: 2px; padding: .8rem .9rem; outline: none; resize: vertical; }
+#planner textarea:focus { border-color: var(--accent); box-shadow: none; }
+#planner ::placeholder { color: var(--muted); opacity: .8; }
+.pl-btn { font: 600 .76rem var(--mono); letter-spacing: .05em; color: #fbf4ec; background: #8d2c39; border: 0; border-radius: 0; padding: .7rem 1.1rem; cursor: pointer; transition: filter .25s, transform .25s; white-space: nowrap; }
+.pl-btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
+.pl-btn.ghost { color: var(--ink); background: transparent; border: 1px solid var(--rule); border-radius: 2px; padding: .6rem .95rem; }
+.pl-btn.ghost:hover { background: #8d2c39; border-color: #8d2c39; color: #fbf4ec; filter: none; }
+.pl-btn.full { width: 100%; }
+.pl-x { flex: 0 0 auto; font: 400 .66rem var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); background: none; border: 0; border-bottom: 1px solid transparent; padding: .25rem 0 .1rem; cursor: pointer; }
+.pl-x:hover, .pl-x:focus-visible { color: var(--accent); border-bottom-color: var(--accent); outline: none; }
+.pl-empty { margin: .4rem 0; font-style: italic; color: var(--muted); }
+.pl-add { display: flex; gap: .6rem; align-items: flex-end; margin-top: 1rem; }
+.pl-add input { flex: 1; }
+.pl-add .pl-btn { padding: .6rem 1rem; }
+.pl-form { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem 1.4rem; align-items: end; margin: .6rem 0 1rem; }
+.pl-form .wide { grid-column: 1 / -1; }
+.pl-check { display: flex; align-items: center; gap: .6rem; font: 400 .72rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); cursor: pointer; padding-bottom: .55rem; }
+#planner input[type="checkbox"] { -webkit-appearance: none; appearance: none; flex: 0 0 auto; width: 20px; height: 20px; margin: 0; border: 1px solid var(--ink); border-radius: 2px; background: transparent; cursor: pointer; transition: background .2s, border-color .2s; }
+#planner input[type="checkbox"]:checked { background: #8d2c39 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.4 3.4L15 6.5' fill='none' stroke='%23fbf4ec' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat; border-color: #8d2c39; }
+#planner input[type="checkbox"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* tabs bar (sticky, under the site menu) */
+.pl-bar { position: sticky; top: var(--pl-top); z-index: 12; display: flex; align-items: stretch; gap: .8rem; background: var(--bg); border-bottom: 1px solid var(--rule); margin: 1.6rem 0 1.4rem; }
+.pl-tabs { flex: 1; min-width: 0; display: flex; gap: clamp(.9rem, 2.5vw, 1.6rem); overflow-x: auto; scrollbar-width: none; }
+.pl-tabs::-webkit-scrollbar { display: none; }
+.pl-tab { font: 600 .74rem var(--mono); letter-spacing: .05em; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); padding: .85rem 0; margin-bottom: -1px; white-space: nowrap; cursor: pointer; transition: color .2s, border-color .2s; }
+.pl-tab:hover { color: var(--ink); }
+.pl-tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+.pl-tab i { font-style: normal; color: var(--accent); margin-right: .45em; }
+.pl-tab em { font-style: normal; font-weight: 400; color: var(--muted); margin-left: .5em; font-size: .68rem; }
+.pl-print { position: relative; flex: 0 0 auto; align-self: center; }
+.pl-print summary { list-style: none; cursor: pointer; font: 600 .74rem var(--mono); letter-spacing: .05em; border: 1px solid var(--rule); border-radius: 2px; padding: .45rem .8rem; display: flex; align-items: center; gap: .45rem; background: var(--bg); }
+.pl-print summary::-webkit-details-marker { display: none; }
+.pl-print summary:hover, .pl-print[open] summary { background: #8d2c39; border-color: #8d2c39; color: #fbf4ec; }
+.pl-print .ic { width: 1rem; height: 1rem; }
+.pl-menu { position: absolute; right: 0; top: calc(100% + 6px); min-width: 13rem; background: var(--bg); border: 1px solid var(--rule); border-top: 2px solid var(--accent); box-shadow: 0 14px 36px rgba(10, 8, 8, .25); padding: .3rem; display: grid; }
+.pl-menu button { text-align: left; font: 500 .8rem var(--mono); color: var(--ink); background: none; border: 0; padding: .7rem .8rem; cursor: pointer; }
+.pl-menu button:hover { background: rgba(168, 69, 79, .12); color: var(--accent); }
+.pl-sec.off { display: none; }
+.pl-sec > h2 { font-size: clamp(1.5rem, 4vw, 2.1rem); margin: 0 0 .4rem; line-height: 1.15; }
+
+/* checklist rows */
+.pl-task { display: flex; align-items: flex-start; gap: .75rem; padding: .6rem 0; border-top: 1px solid var(--rule); }
+.pl-task input[type="checkbox"] { margin-top: .2rem; }
+.pl-task .nm { flex: 1; min-width: 0; overflow-wrap: anywhere; line-height: 1.4; }
+.pl-task.done .nm { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--accent); text-decoration-thickness: 1px; }
+.pl-task .pl-x { margin-top: .2rem; }
+
+/* documents table */
+.pl-doc { display: grid; grid-template-columns: minmax(0, 1fr) 5.2rem 5.2rem; align-items: center; }
+.pl-doc > * { padding: .65rem 0; border-top: 1px solid var(--rule); }
+.pl-doc .hd { font: 600 .66rem var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); border-top: 0; padding-top: 0; text-align: center; }
+.pl-doc .hd:first-child { text-align: left; }
+.pl-doc .ck { display: flex; justify-content: center; }
+.pl-doc .nm { padding-right: .8rem; line-height: 1.4; }
+.pl-doc .nm.done { color: var(--muted); }
+
+/* abroad */
+.pl-banner { display: flex; gap: .9rem; align-items: center; border: 1px solid var(--accent); background: rgba(168, 69, 79, .08); padding: .8rem 1rem; margin: .8rem 0 1rem; }
+.pl-banner b { font: 600 .7rem var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #fbf4ec; background: #8d2c39; padding: .25rem .6rem; white-space: nowrap; }
+.pl-banner span { line-height: 1.4; }
+.pl-routes { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-bottom: .6rem; }
+.pl-route { border: 1px solid var(--rule); padding: .8rem .9rem; background: var(--bg); }
+.pl-route .label { color: var(--accent); }
+.pl-route h4 { margin: .3rem 0 .3rem; font: 500 .95rem var(--mono); letter-spacing: -.02em; line-height: 1.3; }
+.pl-route p { margin: 0; font-size: .98rem; line-height: 1.45; color: var(--muted); }
+
+/* timeline steps */
+.pl-steps { margin-top: .4rem; }
+.pl-step { display: flex; gap: .5rem; align-items: flex-start; position: relative; padding-bottom: .95rem; }
+.pl-step:last-child { padding-bottom: .2rem; }
+.pl-step::before { content: ""; position: absolute; left: 13px; top: 28px; bottom: -2px; width: 1px; background: var(--rule); }
+.pl-step:last-child::before { display: none; }
+.pl-step label { flex: 1; min-width: 0; display: flex; gap: .85rem; align-items: flex-start; cursor: pointer; }
+.pl-step input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.pl-step .dot { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--ink); display: grid; place-items: center; font: 600 .72rem var(--mono); background: var(--bg); position: relative; z-index: 1; transition: background .2s, color .2s; }
+.pl-step input:checked + .dot { background: #8d2c39; border-color: #8d2c39; color: #fbf4ec; }
+.pl-step input:focus-visible + .dot { outline: 2px solid var(--accent); outline-offset: 3px; }
+.pl-step .nm { padding-top: .2rem; line-height: 1.4; overflow-wrap: anywhere; }
+.pl-step input:checked ~ .nm { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--accent); text-decoration-thickness: 1px; }
+.pl-step .pl-x { margin-top: .35rem; }
+
+/* tables made of rows (providers, date options, expenses) */
+.pl-tbl { display: grid; }
+.pl-tr { display: grid; gap: .8rem; align-items: end; padding: .6rem 0; border-top: 1px solid var(--rule); }
+.pl-tr.hd { border-top: 0; padding: 0 0 .3rem; align-items: end; }
+.pl-tr.hd > span { font: 600 .64rem var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.pl-tr.prov { grid-template-columns: 9.5rem minmax(0, 1fr) minmax(0, 1fr) 8rem 8.6rem auto; }
+.pl-tr.opt { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 9rem auto; }
+.pl-tr.exp { grid-template-columns: minmax(0, 1fr) 9rem 6.5rem 6.5rem 5.5rem auto; }
+.pl-tr .rl { font: 600 .82rem var(--mono); letter-spacing: -.01em; padding-bottom: .55rem; overflow-wrap: anywhere; }
+.pl-tr .tx { padding-bottom: .5rem; overflow-wrap: anywhere; line-height: 1.35; }
+.pl-tr .tx small { display: block; font: 400 .66rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-top: .15rem; }
+.pl-tr .pl-x { margin-bottom: .55rem; }
+.pl-tr input[type="number"] { text-align: right; }
+.pl-tr .df { text-align: right; padding-bottom: .5rem; font: 600 .78rem var(--mono); }
+.pl-tr .cl { display: none; font: 400 .62rem var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.pl-st { font-weight: 600 !important; }
+.pl-st.s3 { border-bottom-color: var(--accent) !important; color: var(--accent); }
+.pl-st.s4 { background-color: #8d2c39 !important; color: #fbf4ec !important; border-bottom-color: #8d2c39 !important; padding-left: .5rem !important; }
+.pl-st.s0, .pl-st.s1 { color: var(--muted); }
+.pl-pill { display: inline-block; font: 600 .66rem var(--mono); letter-spacing: .1em; text-transform: uppercase; padding: .15rem .55rem; border: 1px solid var(--accent); color: var(--accent); white-space: nowrap; }
+.pl-pill.hi { background: #8d2c39; border-color: #8d2c39; color: #fbf4ec; }
+
+/* guests */
+.pl-sides { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; margin-top: .5rem; }
+.pl-side { border: 1px solid var(--rule); padding: .9rem 1rem; background: var(--bg); min-width: 0; }
+.pl-side-h { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; margin-bottom: .4rem; }
+.pl-side-h b { font: 600 .74rem var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+.pl-side-h span { font: 300 1.9rem var(--mono); letter-spacing: -.03em; color: var(--accent); line-height: 1; }
+.pl-row { display: flex; align-items: center; gap: .6rem; padding: .5rem 0; border-top: 1px solid var(--rule); }
+.pl-row .nm { flex: 1; min-width: 0; overflow-wrap: anywhere; line-height: 1.35; }
+.pl-tag { display: inline-block; font: 400 .62rem var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--accent); border-radius: 2px; padding: .02rem .4rem; margin-left: .4rem; vertical-align: .1em; }
+.pl-note { font: 400 .74rem var(--mono); letter-spacing: .04em; color: var(--muted); margin: 0 0 .4rem; line-height: 1.6; }
+
+/* agenda timeline */
+.pl-tl { margin-top: .4rem; }
+.pl-tl-r { display: grid; grid-template-columns: 4rem 18px minmax(0, 1fr) auto; gap: .8rem; align-items: start; position: relative; padding-bottom: .9rem; }
+.pl-tl-r::before { content: ""; position: absolute; left: calc(4rem + .8rem + 8px); top: 14px; bottom: -4px; width: 1px; background: var(--rule); }
+.pl-tl-r:last-child::before { display: none; }
+.pl-tl-r .tm { font: 600 .85rem var(--mono); color: var(--accent); padding-top: .05rem; }
+.pl-tl-r .pt { width: 17px; height: 17px; border-radius: 50%; border: 2px solid var(--accent); background: var(--bg); margin-top: .15rem; position: relative; z-index: 1; }
+.pl-tl-r .nm { line-height: 1.4; overflow-wrap: anywhere; }
+
+/* outfits */
+.pl-fx { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem 1.2rem; margin: .8rem 0 .4rem; }
+.pl-fx .wide { grid-column: 1 / -1; }
+
+/* budget */
+.pl-stat3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; margin-bottom: 1.1rem; }
+.pl-stat3 .pl-card { padding: .9rem 1rem 1rem; }
+.pl-stat3 .n { display: block; font: 300 clamp(1.3rem, 3.6vw, 2rem) var(--mono); letter-spacing: -.03em; line-height: 1.15; margin-top: .3rem; overflow-wrap: anywhere; }
+.pl-stat3 .n small { font-size: .5em; color: var(--muted); letter-spacing: 0; }
+.pl-share { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 1.4rem; align-items: center; }
+.pl-donut { width: 10rem; height: 10rem; border-radius: 50%; position: relative; }
+.pl-donut::after { content: ""; position: absolute; inset: 24%; border-radius: 50%; background: var(--bg); }
+.pl-donut span { position: absolute; inset: 0; display: grid; place-items: center; z-index: 1; font: 300 .95rem var(--mono); text-align: center; line-height: 1.2; }
+.pl-donut small { display: block; font: 400 .6rem var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.pl-leg { display: grid; gap: .55rem; }
+.pl-leg div { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; gap: .6rem; align-items: center; font-size: .98rem; }
+.pl-leg i { width: 12px; height: 12px; border-radius: 2px; }
+.pl-leg b { font: 600 .78rem var(--mono); }
+.pl-cat .pl-bar2 { height: 6px; background: var(--rule); margin: .6rem 0 .5rem; overflow: hidden; }
+.pl-cat .pl-bar2 span { display: block; height: 100%; background: #a8454f; transition: width .4s; }
+.pl-cat .pl-bar2 span.over { background: #7e2430; }
+.pl-cat .fig { display: flex; justify-content: space-between; gap: 1rem; font: 400 .74rem var(--mono); letter-spacing: .03em; color: var(--muted); }
+.pl-cat .fig b { color: var(--ink); font-weight: 600; }
+.pl-cat .fig .over { color: var(--accent); }
+
+/* progress */
+.pl-rings { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 1.1rem; margin-bottom: 1.1rem; }
+.pl-rings .pl-card { display: flex; flex-direction: column; align-items: center; text-align: center; gap: .5rem; }
+.pl-rings .t { font: 600 .74rem var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.pl-rings .s { font: 400 .72rem var(--mono); color: var(--muted); }
+.pl-todo .it { padding: .5rem 0; border-top: 1px solid var(--rule); line-height: 1.4; }
+.pl-btns { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: .7rem; margin-top: .8rem; }
+.pl-btns label.pl-btn { text-align: center; display: block; }
+.pl-newlist { margin-top: .4rem; }
+
+@media screen, print {
+  .pl-dash { grid-template-columns: 1fr; }
+  .pl-mini { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pl-tr.prov, .pl-tr.opt, .pl-tr.exp { grid-template-columns: 1fr 1fr; gap: .5rem .9rem; padding: .9rem 0; }
+  .pl-tr.hd { display: none; }
+  .pl-tr .rl, .pl-tr .tx { grid-column: 1 / -1; padding-bottom: 0; }
+  .pl-tr .cl { display: block; }
+  .pl-tr .pl-x { grid-column: 1 / -1; justify-self: start; margin-bottom: 0; }
+  .pl-tr .df { text-align: left; }
+}
+@media screen, print {
+  .pl-grid, .pl-sides, .pl-routes { grid-template-columns: 1fr; }
+  .pl-day .pl-when, .pl-form, .pl-fx { grid-template-columns: 1fr; }
+  .pl-share { grid-template-columns: 1fr; justify-items: center; }
+  .pl-leg { width: 100%; }
+  .pl-stat3 { gap: .6rem; }
+  .pl-add { flex-wrap: wrap; }
+  .pl-add input { flex: 1 1 100%; }
+  .pl-doc { grid-template-columns: minmax(0, 1fr) 4rem 4rem; }
+  .pl-tl-r { grid-template-columns: 3.4rem 18px minmax(0, 1fr) auto; gap: .6rem; }
+  .pl-tl-r::before { left: calc(3.4rem + .6rem + 8px); }
+}
+@media print {
+  #planner { max-width: none; }
+  #planner .pl-bar, #planner .pl-add, #planner .pl-x, #planner .pl-back, #planner .pl-form, #planner .pl-newlist, #planner .noprint, #planner .pl-print { display: none !important; }
+  #planner.print-all .pl-sec.off { display: block; }
+  #planner.print-all .pl-sec { break-before: page; }
+  #planner.print-all .pl-sec:first-child { break-before: auto; }
+  #planner .pl-card { box-shadow: none; }
+  #planner .pl-head { padding-block: 0 1rem; }
+  #planner, #planner * { color-scheme: light; }
+}
+@media (prefers-reduced-motion: reduce) { .pl-mt span, .pl-ring .fg, .pl-cat .pl-bar2 span { transition: none; } }
+
+
+/* one calm column on every screen, with larger items */
+#planner { font-size: 1.2rem; }
+.pl-card { padding: 1.35rem 1.35rem 1.5rem; }
+.pl-ch h3 { font-size: 1.2rem; }
+.pl-ch .ct { font-size: .8rem; }
+.pl-ch .ic { width: 1.6rem; height: 1.6rem; }
+.pl-hint { font-size: 1.1rem; }
+.pl-task { gap: .9rem; padding: .9rem 0; }
+.pl-task .nm { font-size: 1.2rem; line-height: 1.4; }
+#planner input[type="checkbox"] { width: 26px; height: 26px; }
+.pl-task input[type="checkbox"] { margin-top: .1rem; }
+.pl-x { font-size: .74rem; }
+#planner input[type="text"], #planner input[type="date"], #planner input[type="time"], #planner input[type="number"], #planner select { font-size: 1.08rem; padding: .65rem .1rem; }
+.pl-btn { font-size: .86rem; padding: .85rem 1.3rem; }
+.pl-tab { font-size: .84rem; padding: 1rem 0; }
+.pl-print summary { font-size: .82rem; padding: .55rem .9rem; }
+#planner .label { font-size: .78rem; }
+.pl-step .dot { width: 34px; height: 34px; font-size: .85rem; }
+.pl-step::before { left: 16px; top: 34px; }
+.pl-step .nm { font-size: 1.2rem; padding-top: .3rem; }
+.pl-doc { grid-template-columns: minmax(0, 1fr) 4.6rem 4.6rem; }
+.pl-doc .nm { font-size: 1.12rem; }
+.pl-doc > * { padding: .85rem 0; }
+.pl-row .nm, .pl-tl-r .nm { font-size: 1.15rem; }
+.pl-tl-r .tm { font-size: .95rem; }
+.pl-route h4 { font-size: 1.05rem; }
+.pl-route p, .pl-banner span { font-size: 1.08rem; }
+.pl-tr .rl { font-size: .95rem; }
+.pl-mini .n { font-size: 2.3rem; }
+.pl-stat3 .n { font-size: 1.7rem; }
+.pl-stat3 { grid-template-columns: 1fr; }
+.pl-count { font-size: 1.1rem; }
+.pl-leg div { font-size: 1.08rem; }
+.pl-todo .it { font-size: 1.12rem; padding: .7rem 0; }
+
+/* budget: Category | Element | Estimated | Actual */
+.pl-tr.bx { grid-template-columns: minmax(0, .95fr) minmax(0, 1.45fr) minmax(0, 1fr) minmax(0, 1fr); gap: .7rem; align-items: center; padding: .9rem 0; }
+.pl-tr.bx.hd { display: grid; padding: 0 0 .55rem; }
+.pl-tr.bx .cat { font: 600 .8rem var(--mono); letter-spacing: .02em; color: var(--accent); overflow-wrap: anywhere; line-height: 1.3; }
+.pl-tr.bx .bc { overflow-wrap: anywhere; line-height: 1.3; font-size: 1.08rem; }
+.pl-tr.bx .bc .pl-x { display: block; margin: .3rem 0 0; }
+.pl-tr.bx input { font-size: 1.02rem; padding: .5rem .1rem; text-align: right; margin-top: 0; }
+.pl-tr.bx.tot { border-top: 2px solid var(--ink); }
+.pl-tr.bx.tot b { text-align: right; font: 600 1.02rem var(--mono); overflow-wrap: anywhere; }
+@media (max-width: 480px) { .pl-tr.bx { gap: .45rem; } .pl-tr.bx .cat { font-size: .7rem; } .pl-tr.bx .bc { font-size: 1rem; } .pl-tr.bx input { font-size: .95rem; } .pl-tr.bx.hd > span { font-size: .56rem; letter-spacing: .08em; } #planner { font-size: 1.12rem; } .pl-task .nm, .pl-step .nm { font-size: 1.12rem; } }
 /* views */
 .view { animation: arrive .7s ease both; }
 @keyframes arrive { from { opacity: 0; } to { opacity: 1; } }
@@ -456,6 +753,38 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
         </form>
       </div>
       <div id="talks-vault" hidden></div>
+      <div id="planner" hidden>
+        <div class="pl-head">
+          <button type="button" class="pl-back" id="pl-back">← All talks</button>
+          <span class="label">Private · Planner</span>
+          <h1>Civil Marriage Planning</h1>
+          <p>Everything for the day we sign, kept in one place.</p>
+        </div>
+
+        <div class="pl-dash" id="pl-dash"></div>
+
+        <div class="pl-bar">
+          <div class="pl-tabs" role="tablist" aria-label="Planner sections">
+            <button type="button" class="pl-tab" role="tab" data-tab="admin" aria-selected="true"><i>01</i>Administrative<em id="pl-t-admin"></em></button>
+            <button type="button" class="pl-tab" role="tab" data-tab="ceremony" aria-selected="false"><i>02</i>Ceremony<em id="pl-t-ceremony"></em></button>
+            <button type="button" class="pl-tab" role="tab" data-tab="outfits" aria-selected="false"><i>03</i>Outfits<em id="pl-t-outfits"></em></button>
+            <button type="button" class="pl-tab" role="tab" data-tab="budget" aria-selected="false"><i>04</i>Budget</button>
+            <button type="button" class="pl-tab" role="tab" data-tab="progress" aria-selected="false"><i>05</i>Progress<em id="pl-t-progress"></em></button>
+          </div>
+          <details class="pl-print" id="pl-printmenu">
+            <summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg>Print</summary>
+            <div class="pl-menu"><button type="button" data-print="one">This section</button><button type="button" data-print="all">Everything</button></div>
+          </details>
+        </div>
+
+        <div class="pl-body">
+          <section class="pl-sec" data-sec="admin" id="pl-sec-admin"></section>
+          <section class="pl-sec off" data-sec="ceremony" id="pl-sec-ceremony"></section>
+          <section class="pl-sec off" data-sec="outfits" id="pl-sec-outfits"></section>
+          <section class="pl-sec off" data-sec="budget" id="pl-sec-budget"></section>
+          <section class="pl-sec off" data-sec="progress" id="pl-sec-progress"></section>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -544,10 +873,11 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
     var h1 = head.querySelector('h1');
     var meta = head.querySelector('.rd-meta');
     var list = document.createElement('div'); list.id = 'talks-list';
-    list.innerHTML = '<div class="tl-head"><span class="label">Private</span><h1>MarriageTalks</h1><p>Tap a talk to read it.</p></div><ul><li><button type="button" class="tl-item"><span class="tl-title"></span><span class="tl-meta"></span><span class="tl-go">Read →</span></button></li></ul>';
+    list.innerHTML = '<div class="tl-head"><span class="label">Private</span><h1>MarriageTalks</h1><p>Tap a talk to read it, or open the planner.</p></div><ul><li><button type="button" class="tl-item"><span class="tl-title"></span><span class="tl-meta"></span><span class="tl-go">Read →</span></button></li></ul>';
     list.querySelector('.tl-title').textContent = h1 ? h1.textContent : 'Talk';
     list.querySelector('.tl-meta').textContent = meta ? meta.textContent : '';
     vault.insertBefore(list, reader);
+    if (window.CivilPlanner) window.CivilPlanner.attach(list);
 
     function showReader() {
       list.hidden = true; reader.hidden = false; window.scrollTo(0, 0);
@@ -564,6 +894,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
   }
   function lock(quiet) {
     stopReader(); stopReader = function () {};
+    if (window.CivilPlanner) window.CivilPlanner.hide();
     unlocked = false; vault.hidden = true; vault.innerHTML = '';
     gate.hidden = false; pass.value = ''; msg.textContent = '';
     if (quiet === true) return;
@@ -576,6 +907,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
     try {
       var key = await deriveKey(pass.value);
       await open(key);
+      if (window.CivilPlanner) { try { await window.CivilPlanner.setPass(pass.value); } catch (e) {} }
       msg.textContent = ''; pass.value = '';
       window.scrollTo(0, 0);
     } catch (err) {
@@ -736,6 +1068,608 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
 
     return function () { offs.forEach(function (f) { f(); }); offs = []; };
   }
+})();
+</script>
+<script>
+/* Civil Marriage Planning: lives inside MarriageTalks, opens only after sign-in. Saves to this browser. */
+(function () {
+  var KEY = 'md-civil-marriage-planner-v2';
+  var IREMBO = 'https://support.irembo.gov.rw/en/support/solutions/articles/47001212849-are-you-planning-to-get-married-and-you-want-to-know-how-to-apply-for-a-marriage-declaration-';
+  var SECS = { admin: 'Administrative', ceremony: 'Ceremony', outfits: 'Outfits' };
+  var CATS = [
+    ['Catering & Venue', 'Food, drinks, cake, hall, decor.'],
+    ['Cameraman & Photoshoot', 'Photographer, video, photoshoot location, prints.'],
+    ['Sector fees', 'Free on a Thursday, 50,000 RWF on any other day.'],
+    ['Miscellaneous', 'Outfits, transport, rings and anything else.']
+  ];
+  var COLORS = ['#8d2c39', '#d9707c', '#a8454f', '#6a6862', '#9b978e', '#c9a0a6'];
+  var PSTATUS = ['To find', 'Contacted', 'Quote in', 'Booked', 'Confirmed'];
+  var OSTATUS = ['Asking', 'Available', 'Booked', 'Unavailable'];
+  var OCLS = { Asking: 's0', Available: 's3', Booked: 's4', Unavailable: 's1' };
+  var OUTSTATUS = ['Idea', 'Chosen', 'Fittings', 'Ready', 'Collected'];
+
+  var P = {
+    doc: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+    cal: '<rect x="4" y="5" width="16" height="15"/><path d="M4 10h16M8 3v4M16 3v4"/>',
+    users: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M16 5a3 3 0 010 6M18 14c2 1 3 3 3 6"/>',
+    mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',
+    spark: '<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',
+    food: '<path d="M7 3v8M5 3v5a2 2 0 004 0V3M7 11v10M17 3c-2 2-3 5-3 8h3v10"/>',
+    pin: '<path d="M12 21s7-6 7-11a7 7 0 00-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+    cam: '<rect x="3" y="7" width="18" height="13" rx="1"/><path d="M8 7l1.5-3h5L16 7"/><circle cx="12" cy="13.5" r="3.5"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    car: '<path d="M4 15l2-6h12l2 6v4h-3v-2H7v2H4z"/><circle cx="8" cy="14" r="1"/><circle cx="16" cy="14" r="1"/>',
+    dress: '<path d="M9 3l-1 6-4 12h16l-4-12-1-6"/><path d="M9 3c1 2 5 2 6 0"/>',
+    suit: '<path d="M8 3L4 8l3 3v10h10V11l3-3-4-5-4 5z"/>',
+    coin: '<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5c0-1 1-1.5 2.5-1.5s2.5.6 2.5 1.7c0 2.5-5 1.3-5 3.8 0 1.1 1.1 1.8 2.5 1.8s2.5-.6 2.5-1.6"/>',
+    list: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
+    pie: '<path d="M12 3v9h9"/><circle cx="12" cy="12" r="9"/>'
+  };
+  function icon(n) { return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + (P[n] || P.list) + '</svg>'; }
+
+  /* ---------- prefilled content ---------- */
+  var DEF = {
+    admin: [
+      { id: 'docs', t: 'Documents needed', ic: 'doc', kind: 'docs',
+        h: 'For two partners aged 21 or over. Upload each one as a PDF on IremboGov. Tick a box when the document is ready, or not needed.',
+        rows: [['Birth certificate', 'bc', 'Birth certificate'], ['Certificate of being single', 'sg', 'Certificate of being single'], ['National ID or passport', 'id', 'National ID or passport'],
+          ['Passport-size photo and ID copy, for the partner without a Rwandan ID', 'ph', 'Photo and ID copy'], ['Divorce or widow / widower certificate, if applicable', 'dv', 'Divorce / widow certificate']],
+        items: [['ad8', 'Scan every document as a PDF'], ['ad9', 'Choose two witnesses for each spouse and note their IDs']] },
+      { id: 'abroad', t: 'One in Rwanda, one abroad', ic: 'globe', kind: 'abroad', items: [
+        ['ab1', 'Confirm with the sector that one partner living abroad is accepted'],
+        ['ab2', 'Decide the route: travel home, or a Rwandan embassy ceremony'],
+        ['ab3', 'Ask whether the partner abroad must attend in person, and get the answer in writing'],
+        ['ab4', 'Check whether documents issued abroad need legalisation or translation'],
+        ['ab5', 'Match the travel dates of the partner abroad to the booked day']] },
+      { id: 'booking', t: 'Sector available and date booking', ic: 'cal', kind: 'steps', w: 'full',
+        h: 'Thursday is the official marriage day and is free. Any other day costs 50,000 RWF.', items: [
+        ['sb1', 'Choose the sector (the residence or domicile of at least one of you)'],
+        ['sb2', 'Contact the civil registrar and ask which dates are available'],
+        ['sb3', 'Pick the date and enter it at the top of this page'],
+        ['sb4', 'File the Marriage Declaration on IremboGov at least 23 days before the date'],
+        ['sb5', 'Pay the billing number, if the day is not a Thursday'],
+        ['sb6', 'Receive the appointment date by SMS or email'],
+        ['sb7', 'Attend the appointment with both IDs and all four witnesses'],
+        ['sb8', 'Confirm the final date and time with the sector']] }
+    ],
+    ceremony: [
+      { id: 'people', t: 'People attending', ic: 'users', kind: 'people', w: 'full', h: 'Bonheur’s side and Divine’s side.', items: [
+        ['c1', 'Draft Bonheur’s guest list'], ['c2', 'Draft Divine’s guest list'], ['c3', 'Agree the total number of guests'], ['c4', 'Send invitations and collect confirmations']] },
+      { id: 'mc', t: 'MC', ic: 'mic', kind: 'list', items: [['m1', 'Choose the MC'], ['m2', 'Confirm the MC is free on the day'], ['m3', 'Share the agenda with the MC']] },
+      { id: 'event', t: 'Ceremony event details', ic: 'spark', kind: 'list', items: [
+        ['e1', 'Decide what happens at the sector and what follows at the venue'], ['e2', 'Plan the ring exchange, speeches and toasts'],
+        ['e3', 'Choose the colours, flowers and decor'], ['e4', 'Tell guests the dress code and arrival time']] },
+      { id: 'catering', t: 'Catering services', ic: 'food', kind: 'list', items: [
+        ['k1', 'Collect quotes from caterers'], ['k2', 'Choose the menu, drinks and cake'], ['k3', 'Confirm the headcount, delivery time and deposit']] },
+      { id: 'venue', t: 'Venue', ic: 'pin', kind: 'list', items: [
+        ['v1', 'Shortlist venues for the reception'], ['v2', 'Visit and compare them'], ['v3', 'Book the venue and pay the deposit'], ['v4', 'Confirm set-up time, seating and sound']] },
+      { id: 'photo', t: 'Cameraman and photoshoot', ic: 'cam', kind: 'list', items: [
+        ['p1', 'Book the cameraman / photographer'], ['p2', 'Choose the photoshoot location'], ['p3', 'Fix the photoshoot date and time'], ['p4', 'List the family and group photos you want']] },
+      { id: 'transport', t: 'Transport', ic: 'car', kind: 'list', items: [
+        ['t1', 'Arrange transport for the couple'], ['t2', 'Arrange transport for family and guests'],
+        ['t3', 'Plan the airport pick-up for the partner arriving from abroad'], ['t4', 'Confirm drivers, routes and times']] },
+      { id: 'agenda', t: 'Agenda', ic: 'clock', kind: 'agenda', w: 'full', h: 'A first draft to adjust once the sector confirms the time. Items sort by time.', items: [
+        ['g1', 'Finalise the agenda'], ['g2', 'Share it with family, the MC and the providers']] }
+    ],
+    outfits: [
+      { id: 'dress', t: 'Dress', ic: 'dress', kind: 'outfit', items: [
+        ['o1', 'Choose the dress'], ['o2', 'Take measurements and book fittings'], ['o3', 'Confirm shoes, veil and accessories'], ['o4', 'Collect the dress']] },
+      { id: 'suit', t: 'Suit', ic: 'suit', kind: 'outfit', items: [
+        ['u1', 'Choose the suit'], ['u2', 'Take measurements and book fittings'], ['u3', 'Confirm shirt, tie, shoes and accessories'], ['u4', 'Collect the suit']] }
+    ]
+  };
+  function defAgenda() {
+    return [['09:00', 'Couple get ready; first photos'], ['10:30', 'Guests arrive and are seated'], ['11:00', 'Civil ceremony begins; the MC welcomes everyone'],
+      ['11:20', 'Declaration, vows and signing with the witnesses'], ['11:45', 'Exchange of rings'], ['12:00', 'Group and family photos'],
+      ['13:00', 'Travel to the reception venue'], ['14:00', 'Reception: meal, speeches, toasts and cake'], ['17:00', 'Close and thank-yous']]
+      .map(function (a, i) { return { id: 'a' + i, time: a[0], item: a[1] }; });
+  }
+  function defExpenses() { return CATS.map(function (c, i) { return { id: 'x' + i, name: c[0], category: c[0], estimate: 0, actual: 0 }; }); }
+  function defProviders() {
+    return ['MC', 'Catering', 'Venue', 'Cameraman & photographer', 'Transport: couple', 'Transport: family & guests']
+      .map(function (r, i) { return { id: 'pv' + i, role: r, name: '', contact: '', cost: 0, status: 'To find' }; });
+  }
+  var DEF_FIELDS = {
+    internationalNotes: 'Status: possible.\n\nIremboGov lets a couple marry at a sector office or at a Rwandan embassy, as long as the place is the residence or domicile of at least one of them. ' +
+      'One partner needs a Rwandan National ID. The other applies with a passport or other travel document, a passport-size photo and a copy of that ID.\n\n' +
+      'To confirm with the sector: does the partner abroad have to attend in person on the day, or is the embassy route easier? Ask for the answer in writing.'
+  };
+
+  /* ---------- state ---------- */
+  var state, root, listEl = null, tm = 0;
+  function arr(a) { return Array.isArray(a) ? a : []; }
+  function obj(o) { return o && typeof o === 'object' && !Array.isArray(o) ? o : {}; }
+  function normalise(s) {
+    s = obj(s); var c = obj(s.custom), g = obj(s.groups);
+    return {
+      done: obj(s.done), removed: obj(s.removed),
+      custom: { admin: arr(c.admin), ceremony: arr(c.ceremony), outfits: arr(c.outfits) },
+      groups: { admin: arr(g.admin), ceremony: arr(g.ceremony), outfits: arr(g.outfits) },
+      guests: arr(s.guests), options: arr(s.options),
+      agenda: Array.isArray(s.agenda) ? s.agenda : defAgenda(),
+      expenses: Array.isArray(s.expenses) ? s.expenses : defExpenses(),
+      providers: Array.isArray(s.providers) ? s.providers : defProviders(),
+      fields: Object.assign({}, DEF_FIELDS, obj(s.fields))
+    };
+  }
+  function load() { var s = {}; try { s = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {} return normalise(s); }
+  function persist() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} schedulePush(); }
+  function save() { clearTimeout(tm); persist(); render(); }
+  function deferRender() { persist(); clearTimeout(tm); tm = setTimeout(render, 700); }
+
+
+  /* ---------- cloud sync (Supabase) ----------
+     Uses the same password as the MarriageTalks sign-in: nothing extra to type.
+     Two keys are derived from it in the browser: an access key (checked by the database)
+     and an encryption key (the planner is stored encrypted, so the database never sees it in plain text). */
+  var SB_URL = 'https://cquvqztanwrpgpwdbvvu.supabase.co';
+  var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNxdXZxenRhbndycGdwd2RidnZ1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1NzQ0MDEsImV4cCI6MjExMjE1MDQwMX0.Quac-CmfNffOqFMjQccPQPYyTuxC5V1rpBciE0lBqvE';
+  var sync = { on: false, ak: null, ek: null, ver: 0, tm: 0, busy: false, dirty: false, msg: '' };
+  function sbReady() { return /^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(SB_URL) && SB_KEY.indexOf('YOUR-') !== 0 && !!(window.crypto && crypto.subtle); }
+  function b64(buf) { var a = new Uint8Array(buf), t = ''; for (var i = 0; i < a.length; i++) t += String.fromCharCode(a[i]); return btoa(t); }
+  function unb64(t) { var b = atob(t), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
+  function hex(buf) { return Array.prototype.map.call(new Uint8Array(buf), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }
+  function setMsg(t) { sync.msg = t; var el = document.getElementById('pl-sync'); if (el) el.textContent = t; }
+  async function setPass(pw) {
+    sync.on = false; if (!sbReady()) return;
+    var enc = new TextEncoder();
+    var base = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveBits', 'deriveKey']);
+    sync.ak = hex(await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: enc.encode('md-planner-access-v1'), iterations: 200000, hash: 'SHA-256' }, base, 256));
+    sync.ek = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: enc.encode('md-planner-data-v1'), iterations: 200000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+    sync.on = true;
+  }
+  async function rpc(fn, args) {
+    var h = { 'Content-Type': 'application/json', apikey: SB_KEY };
+    if (SB_KEY.indexOf('eyJ') === 0) h.Authorization = 'Bearer ' + SB_KEY;
+    var r = await fetch(SB_URL + '/rest/v1/rpc/' + fn, { method: 'POST', headers: h, body: JSON.stringify(args) });
+    var t = await r.text(), j = null; try { j = JSON.parse(t); } catch (e) {}
+    if (!r.ok) throw new Error((j && j.message) || ('HTTP ' + r.status));
+    return j;
+  }
+  async function seal() {
+    var iv = crypto.getRandomValues(new Uint8Array(12));
+    var ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, sync.ek, new TextEncoder().encode(JSON.stringify(state)));
+    return { v: 1, iv: b64(iv), ct: b64(ct) };
+  }
+  async function unseal(d) {
+    var pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(d.iv) }, sync.ek, unb64(d.ct));
+    return JSON.parse(new TextDecoder().decode(pt));
+  }
+  async function pull(force) {
+    if (!sync.on || (sync.dirty && !force)) return;
+    try {
+      var r = await rpc('get_planner', { p_key: sync.ak });
+      if (!r || !r.data) { sync.ver = 0; await push(); return; }   // nothing in the cloud yet: upload what is saved here
+      if (r.version > sync.ver) {
+        state = normalise(await unseal(r.data)); sync.ver = r.version;
+        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+        render();
+      }
+      setMsg('Synced to the cloud.');
+    } catch (e) { setMsg('Cloud sync is off for now (' + (/forbidden/.test(e.message) ? 'wrong password for the saved planner' : 'no connection') + '). Changes stay in this browser.'); }
+  }
+  function schedulePush() { if (!sync.on) return; sync.dirty = true; clearTimeout(sync.tm); sync.tm = setTimeout(push, 1500); }
+  async function push() {
+    if (!sync.on) return;
+    if (sync.busy) { schedulePush(); return; }
+    sync.busy = true; clearTimeout(sync.tm); sync.dirty = false;
+    try { sync.ver = await rpc('save_planner', { p_key: sync.ak, p_data: await seal(), p_version: sync.ver }); setMsg('Saved to the cloud.'); }
+    catch (e) {
+      if (/version_conflict/.test(e.message)) { sync.busy = false; await pull(true); alert('The planner was changed on another device at the same moment, so the latest saved version has been loaded.'); }
+      else { sync.dirty = true; setMsg('Could not reach the cloud. Changes are saved in this browser and will upload next time.'); }
+    }
+    sync.busy = false;
+  }
+  function endSync() { clearTimeout(sync.tm); sync.on = false; sync.ak = sync.ek = null; sync.ver = 0; sync.dirty = false; }
+
+  /* ---------- helpers ---------- */
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function num(v) { var n = Number(v); return isFinite(n) && n > 0 ? n : 0; }
+  function fmt(n) { return Number(n || 0).toLocaleString('en-US'); }
+  function rwf(n) { return fmt(n) + ' RWF'; }
+  function compact(n) { return n >= 1e6 ? (n / 1e6).toFixed(n % 1e6 ? 1 : 0) + 'M' : n >= 1e4 ? Math.round(n / 1e3) + 'k' : fmt(n); }
+  function when(d) { return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); }
+  function pct(a, b) { return b ? Math.round(a / b * 100) : 0; }
+  function ring(p, sm) {
+    var C = 2 * Math.PI * 42;
+    return '<svg class="pl-ring' + (sm ? ' sm' : '') + '" viewBox="0 0 100 100" role="img" aria-label="' + p + ' percent"><circle class="tr" cx="50" cy="50" r="42"/><circle class="fg" cx="50" cy="50" r="42" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + (C * (1 - p / 100)).toFixed(1) + '"/><text x="50" y="50" text-anchor="middle" dominant-baseline="central">' + p + '%</text></svg>';
+  }
+  function fv(k) { return esc(state.fields[k] || ''); }
+  function fText(k, label, ph, type) { return '<label class="pl-field"><span class="label">' + label + '</span><input type="' + (type || 'text') + '" data-pf="' + k + '" value="' + fv(k) + '" placeholder="' + esc(ph || '') + '"></label>'; }
+  function fSel(k, label, opts) { var v = state.fields[k] || opts[0]; return '<label class="pl-field"><span class="label">' + label + '</span><select data-pf="' + k + '">' + opts.map(function (o) { return '<option' + (o === v ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select></label>'; }
+  function fArea(k, rows, ph, label) { return '<textarea rows="' + rows + '" data-pf="' + k + '" placeholder="' + esc(ph || '') + '" aria-label="' + esc(label) + '">' + fv(k) + '</textarea>'; }
+
+  /* ---------- task model ---------- */
+  function allGroups(sec) {
+    return DEF[sec].concat(state.groups[sec].map(function (g) { return { id: g.id, t: g.title, ic: 'list', kind: 'list', custom: 1, items: [] }; }));
+  }
+  function gitems(sec, g) {
+    var out = [];
+    (g.rows || []).forEach(function (r) { out.push({ id: 'dc-' + r[1] + '-b', t: r[2] + ': Bonheur', doc: 1 }, { id: 'dc-' + r[1] + '-d', t: r[2] + ': Divine', doc: 1 }); });
+    (g.items || []).forEach(function (it) { if (!state.removed[it[0]]) out.push({ id: it[0], t: it[1] }); });
+    state.custom[sec].forEach(function (c) { if (c.g === g.id) out.push({ id: c.id, t: c.name }); });
+    return out;
+  }
+  function items(sec) { return allGroups(sec).reduce(function (a, g) { return a.concat(gitems(sec, g)); }, []); }
+  function isDone(t) { return !!state.done[t.id]; }
+  function countOf(sec) { var it = items(sec); return { n: it.length, d: it.filter(isDone).length }; }
+  function totals() { var n = 0, d = 0; Object.keys(SECS).forEach(function (k) { var c = countOf(k); n += c.n; d += c.d; }); return { n: n, d: d, p: pct(d, n) }; }
+  function money() { var e = 0, a = 0; state.expenses.forEach(function (x) { e += num(x.estimate); a += num(x.actual); }); return { est: e, act: a }; }
+
+  /* ---------- pieces ---------- */
+  function taskRow(t, sec) {
+    var d = isDone(t);
+    return '<div class="pl-task' + (d ? ' done' : '') + '"><input type="checkbox" data-check="' + esc(t.id) + '"' + (d ? ' checked' : '') + ' aria-label="' + esc(t.t) + '"><span class="nm">' + esc(t.t) + '</span><button type="button" class="pl-x" data-rm="' + esc(t.id) + '" data-sec="' + sec + '" aria-label="Remove ' + esc(t.t) + '">Remove</button></div>';
+  }
+  function tasksHtml(list, sec) { return list.length ? list.map(function (t) { return taskRow(t, sec); }).join('') : ''; }
+  function addRow(sec, g) {
+    return '<div class="pl-add"><input type="text" data-keep="add-' + sec + '-' + g.id + '" data-addin="' + sec + ':' + g.id + '" placeholder="Add to ' + esc(g.t) + '" aria-label="Add a task to ' + esc(g.t) + '"><button type="button" class="pl-btn" data-addg="' + sec + ':' + g.id + '">+ Add</button></div>';
+  }
+  function stepsHtml(list, sec) {
+    return '<div class="pl-steps">' + list.map(function (t, i) {
+      return '<div class="pl-step"><label><input type="checkbox" data-check="' + esc(t.id) + '"' + (isDone(t) ? ' checked' : '') + '><span class="dot">' + (i + 1) + '</span><span class="nm">' + esc(t.t) + '</span></label><button type="button" class="pl-x" data-rm="' + esc(t.id) + '" data-sec="' + sec + '">Remove</button></div>';
+    }).join('') + '</div>';
+  }
+  function docsHtml(g) {
+    return '<div class="pl-doc"><span class="hd">Document</span><span class="hd">Bonheur</span><span class="hd">Divine</span>' + g.rows.map(function (r) {
+      var b = 'dc-' + r[1] + '-b', d = 'dc-' + r[1] + '-d';
+      return '<span class="nm' + (state.done[b] && state.done[d] ? ' done' : '') + '">' + esc(r[0]) + '</span>' +
+        '<span class="ck"><input type="checkbox" data-check="' + b + '"' + (state.done[b] ? ' checked' : '') + ' aria-label="' + esc(r[2]) + ', Bonheur"></span>' +
+        '<span class="ck"><input type="checkbox" data-check="' + d + '"' + (state.done[d] ? ' checked' : '') + ' aria-label="' + esc(r[2]) + ', Divine"></span>';
+    }).join('') + '</div>';
+  }
+  function abroadHtml() {
+    return '<div class="pl-banner"><b>Possible</b><span>One partner in Rwanda and one abroad can marry. The ceremony takes place at a sector office or a Rwandan embassy.</span></div>' +
+      '<div class="pl-routes"><div class="pl-route"><span class="label">Route A</span><h4>Partner abroad travels home</h4><p>Ceremony at the sector office. Match the flight dates to the booked day.</p></div>' +
+      '<div class="pl-route"><span class="label">Route B</span><h4>Ceremony at a Rwandan embassy</h4><p>Held abroad. The place must still be the residence or domicile of at least one of you.</p></div></div>';
+  }
+  function optionsHtml() {
+    var h = '<div class="pl-sub-h" style="margin-top:0">Dates to ask the sector about</div>';
+    if (state.options.length) {
+      h += '<div class="pl-tbl"><div class="pl-tr opt hd"><span>Date</span><span>Sector</span><span>Status</span><span></span></div>' + state.options.map(function (o) {
+        return '<div class="pl-tr opt"><label><span class="cl">Date</span><input type="date" data-opt="' + o.id + '" data-k="date" value="' + esc(o.date) + '"></label>' +
+          '<label><span class="cl">Sector</span><input type="text" data-opt="' + o.id + '" data-k="sector" value="' + esc(o.sector) + '"></label>' +
+          '<label><span class="cl">Status</span><select class="pl-st ' + (OCLS[o.status] || 's0') + '" data-opt="' + o.id + '" data-k="status">' + OSTATUS.map(function (s) { return '<option' + (s === o.status ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select></label>' +
+          '<button type="button" class="pl-x" data-rm-opt="' + o.id + '">Remove</button></div>';
+      }).join('') + '</div>';
+    } else h += '<p class="pl-empty">No dates yet. Add the dates you are considering and the sector that could host them.</p>';
+    h += '<div class="pl-form"><label class="pl-field"><span class="label">Date</span><input type="date" id="pl-o-date" data-keep="o-date"></label>' +
+      '<label class="pl-field"><span class="label">Sector</span><input type="text" id="pl-o-sector" data-keep="o-sector" placeholder="Sector name" autocomplete="off"></label>' +
+      '<label class="pl-field"><span class="label">Status</span><select id="pl-o-status">' + OSTATUS.map(function (s) { return '<option>' + s + '</option>'; }).join('') + '</select></label>' +
+      '<button type="button" class="pl-btn" id="pl-o-add">+ Add date</button></div>';
+    return h;
+  }
+  function guestsHtml() {
+    var w = state.guests.filter(function (g) { return g.witness; }).length;
+    var h = '<div class="pl-sub-h">Guest list · ' + state.guests.length + ' in total</div>' +
+      '<div class="pl-form"><label class="pl-field"><span class="label">Guest name</span><input type="text" id="pl-g-name" data-keep="g-name" placeholder="Full name" autocomplete="off"></label>' +
+      '<label class="pl-field"><span class="label">Family side</span><select id="pl-g-side"><option value="Bonheur">Bonheur’s side</option><option value="Divine">Divine’s side</option></select></label>' +
+      '<label class="pl-check"><input type="checkbox" id="pl-g-wit">Witness</label><button type="button" class="pl-btn" id="pl-g-add">+ Add guest</button></div>' +
+      '<p class="pl-note">Witnesses marked: ' + w + ' of 4 needed (two for each spouse).</p><div class="pl-sides">';
+    ['Bonheur', 'Divine'].forEach(function (side) {
+      var gs = state.guests.filter(function (g) { return g.side === side; });
+      h += '<div class="pl-side"><div class="pl-side-h"><b>' + side + '’s side</b><span>' + gs.length + '</span></div>' + (gs.length ? gs.map(function (g) {
+        return '<div class="pl-row"><span class="nm">' + esc(g.name) + (g.witness ? '<span class="pl-tag">Witness</span>' : '') + '</span><button type="button" class="pl-x" data-rm-guest="' + g.id + '">Remove</button></div>';
+      }).join('') : '<p class="pl-empty">No guests yet.</p>') + '</div>';
+    });
+    return h + '</div>';
+  }
+  function agendaHtml() {
+    var a = state.agenda.slice().sort(function (x, y) { var p = x.time || '99:99', q = y.time || '99:99'; return p < q ? -1 : p > q ? 1 : 0; });
+    return '<div class="pl-sub-h">Agenda for the day</div>' +
+      '<div class="pl-form"><label class="pl-field"><span class="label">Time</span><input type="time" id="pl-a-time"></label>' +
+      '<label class="pl-field"><span class="label">Event / activity</span><input type="text" id="pl-a-item" data-keep="a-item" placeholder="e.g. Guests arrive" autocomplete="off"></label>' +
+      '<button type="button" class="pl-btn wide" id="pl-a-add">+ Add agenda item</button></div>' +
+      '<div class="pl-tl">' + (a.length ? a.map(function (r) {
+        return '<div class="pl-tl-r"><span class="tm">' + esc(r.time || 'TBD') + '</span><span class="pt"></span><span class="nm">' + esc(r.item) + '</span><button type="button" class="pl-x" data-rm-agenda="' + r.id + '">Remove</button></div>';
+      }).join('') : '<p class="pl-empty">No agenda items yet.</p>') + '</div>';
+  }
+  function outfitHtml(g) {
+    return '<div class="pl-fx">' + fText(g.id + 'Style', 'Style / idea', 'Cut, fabric, colour') + fText(g.id + 'Tailor', 'Tailor or shop', 'Who is making it') +
+      fText(g.id + 'Fitting', 'Next fitting', '', 'date') + fSel(g.id + 'Status', 'Status', OUTSTATUS) + '</div>';
+  }
+
+  function card(sec, g) {
+    var its = gitems(sec, g), d = its.filter(isDone).length, p = pct(d, its.length);
+    var plain = its.filter(function (t) { return !t.doc; });
+    var pre = '', main = '', extra = '';
+    switch (g.kind) {
+      case 'docs': main = docsHtml(g) + (plain.length ? '<div style="margin-top:.8rem">' + tasksHtml(plain, sec) + '</div>' : ''); break;
+      case 'abroad': pre = abroadHtml(); main = tasksHtml(plain, sec); extra = '<div class="pl-sub-h">Notes on one partner abroad</div>' + fArea('internationalNotes', 7, 'Documents, who must attend, deadlines…', 'Notes on one partner abroad'); break;
+      case 'steps': main = stepsHtml(plain, sec); extra = optionsHtml(); break;
+      case 'people': main = tasksHtml(plain, sec); extra = guestsHtml(); break;
+      case 'agenda': main = tasksHtml(plain, sec); extra = agendaHtml(); break;
+      case 'outfit': pre = outfitHtml(g); main = tasksHtml(plain, sec); break;
+      default: main = tasksHtml(plain, sec);
+    }
+    var body = (g.h ? '<p class="pl-hint">' + g.h + '</p>' : '') + pre;
+    if (g.kind === 'steps') body += '<div class="pl-sides"><div>' + main + addRow(sec, g) + '</div><div>' + extra + '</div></div>';
+    else body += main + addRow(sec, g) + extra;
+    return '<div class="pl-card' + (g.w === 'full' ? ' full' : '') + '"><div class="pl-ch">' + icon(g.ic) + '<h3>' + esc(g.t) + '</h3><span class="ct">' + d + '/' + its.length + '</span>' +
+      (g.custom ? '<button type="button" class="pl-x" data-rmgroup="' + sec + ':' + g.id + '">Remove list</button>' : '') + '</div><div class="pl-mt"><span style="width:' + p + '%"></span></div>' + body + '</div>';
+  }
+  function newList(sec) {
+    return '<div class="pl-card plain pl-newlist"><div class="pl-ch">' + icon('list') + '<h3>Need another list?</h3></div><p class="pl-hint" style="margin-top:.5rem">Create your own checklist card in ' + SECS[sec] + ', then add items to it.</p>' +
+      '<div class="pl-add"><input type="text" data-keep="ng-' + sec + '" data-newin="' + sec + '" placeholder="Name of the new list" aria-label="Name of the new list"><button type="button" class="pl-btn" data-newgroup="' + sec + '">+ Create list</button></div></div>';
+  }
+  function providersCard() {
+    var conf = state.providers.filter(function (p) { return p.status === 'Confirmed'; }).length;
+    var h = '<div class="pl-card full"><div class="pl-ch">' + icon('spark') + '<h3>Providers at a glance</h3><span class="ct">' + conf + '/' + state.providers.length + ' confirmed</span></div><div class="pl-mt"><span style="width:' + pct(conf, state.providers.length) + '%"></span></div>' +
+      '<p class="pl-hint">MC, catering, venue, camera and transport: who, how to reach them, what they quoted and where it stands.</p><div class="pl-tbl"><div class="pl-tr prov hd"><span>Role</span><span>Name</span><span>Contact</span><span>Quote (RWF)</span><span>Status</span><span></span></div>';
+    h += state.providers.map(function (p) {
+      var si = Math.max(0, PSTATUS.indexOf(p.status));
+      return '<div class="pl-tr prov"><div class="rl">' + esc(p.role) + '</div>' +
+        '<label><span class="cl">Name</span><input type="text" data-prov="' + p.id + '" data-k="name" value="' + esc(p.name) + '" placeholder="Who"></label>' +
+        '<label><span class="cl">Contact</span><input type="text" data-prov="' + p.id + '" data-k="contact" value="' + esc(p.contact) + '" placeholder="Phone"></label>' +
+        '<label><span class="cl">Quote (RWF)</span><input type="number" min="0" inputmode="numeric" data-prov="' + p.id + '" data-k="cost" value="' + (num(p.cost) || '') + '" placeholder="0"></label>' +
+        '<label><span class="cl">Status</span><select class="pl-st s' + si + '" data-prov="' + p.id + '" data-k="status">' + PSTATUS.map(function (s) { return '<option' + (s === p.status ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select></label>' +
+        '<button type="button" class="pl-x" data-rm-prov="' + p.id + '">Remove</button></div>';
+    }).join('') + '</div>';
+    h += '<div class="pl-add"><input type="text" id="pl-p-role" data-keep="p-role" placeholder="Add a provider, e.g. Florist, DJ" aria-label="Add a provider"><button type="button" class="pl-btn" id="pl-p-add">+ Add provider</button></div></div>';
+    return h;
+  }
+
+  /* ---------- sections ---------- */
+  function secAdmin() {
+    return '<h2>Administrative</h2><p class="pl-lead">Prefilled from the <a href="' + IREMBO + '" target="_blank" rel="noopener">IremboGov marriage declaration guide</a>. Your sector has the final word, so confirm each point with them.</p>' +
+      '<div class="pl-grid">' + allGroups('admin').map(function (g) { return card('admin', g); }).join('') + '</div>' + newList('admin');
+  }
+  function secCeremony() {
+    return '<h2>Ceremony</h2><p class="pl-lead">People, programme, providers and getting everyone there.</p><div class="pl-grid">' + providersCard() +
+      allGroups('ceremony').map(function (g) { return card('ceremony', g); }).join('') + '</div>' + newList('ceremony');
+  }
+  function secOutfits() {
+    return '<h2>Outfits</h2><p class="pl-lead">The suit and the dress, from first idea to collection day.</p><div class="pl-grid">' + allGroups('outfits').map(function (g) { return card('outfits', g); }).join('') +
+      '<div class="pl-card full plain"><div class="pl-ch">' + icon('list') + '<h3>Outfit notes</h3></div>' + fArea('outfitNotes', 5, 'Measurements, accessories, things to remember…', 'Outfit notes') + '</div></div>' + newList('outfits');
+  }
+  function secBudget() {
+    var m = money(), left = m.est - m.act;
+    var names = CATS.map(function (c) { return c[0]; });
+    state.expenses.forEach(function (e) { if (names.indexOf(e.category) === -1) names.push(e.category); });
+    var cats = names.map(function (n, i) {
+      var rows = state.expenses.filter(function (e) { return e.category === n; });
+      return { n: n, e: rows.reduce(function (s, e) { return s + num(e.estimate); }, 0), a: rows.reduce(function (s, e) { return s + num(e.actual); }, 0), c: COLORS[i % COLORS.length], h: (CATS.filter(function (c) { return c[0] === n; })[0] || [])[1] || '' };
+    });
+    var acc = 0, segs = [];
+    cats.forEach(function (c) { if (m.est && c.e) { var s = acc, e = acc + c.e / m.est * 100; segs.push(c.c + ' ' + s.toFixed(2) + '% ' + e.toFixed(2) + '%'); acc = e; } });
+    var donut = segs.length ? 'conic-gradient(' + segs.join(',') + ')' : 'conic-gradient(var(--rule) 0 100%)';
+    var h = '<h2>Budget</h2><p class="pl-lead">Estimated against actual, in Rwandan francs (RWF). Change a figure and it saves.</p>' +
+      '<div class="pl-stat3"><div class="pl-card"><span class="label">Estimated</span><span class="n">' + fmt(m.est) + ' <small>RWF</small></span></div>' +
+      '<div class="pl-card"><span class="label">Actual</span><span class="n">' + fmt(m.act) + ' <small>RWF</small></span></div>' +
+      '<div class="pl-card"><span class="label">' + (left < 0 ? 'Over budget by' : 'Left to spend') + '</span><span class="n' + (left < 0 ? ' warn' : '') + '">' + fmt(Math.abs(left)) + ' <small>RWF</small></span></div></div>' +
+      '<div class="pl-grid"><div class="pl-card"><div class="pl-ch">' + icon('pie') + '<h3>Where it goes</h3></div><div class="pl-share" style="margin-top:1rem"><div class="pl-donut" style="background:' + donut + '"><span><b>' + (m.est ? compact(m.est) : '—') + '<small>' + (m.est ? 'estimated' : 'add estimates') + '</small></b></span></div><div class="pl-leg">' +
+      cats.map(function (c) { return '<div><i style="background:' + c.c + '"></i><span>' + esc(c.n) + '</span><b>' + pct(c.e, m.est) + '%</b></div>'; }).join('') + '</div></div></div>' +
+      '<div class="pl-card"><div class="pl-ch">' + icon('coin') + '<h3>By category</h3></div>' + cats.map(function (c) {
+        var w = c.e ? Math.min(100, pct(c.a, c.e)) : (c.a ? 100 : 0), over = c.e ? c.a > c.e : c.a > 0;
+        return '<div class="pl-cat" style="margin-top:1rem"><div class="pl-ch"><h3 style="font-size:.9rem">' + esc(c.n) + '</h3></div>' + (c.h ? '<p class="pl-hint" style="margin:.2rem 0 0;font-size:.95rem">' + esc(c.h) + '</p>' : '') +
+          '<div class="pl-bar2"><span class="' + (over ? 'over' : '') + '" style="width:' + w + '%"></span></div><div class="fig"><span>Est. <b>' + fmt(c.e) + '</b></span><span>Actual <b class="' + (over ? 'over' : '') + '">' + fmt(c.a) + '</b></span></div></div>';
+      }).join('') + '</div>';
+    h += '<div class="pl-card full"><div class="pl-ch">' + icon('list') + '<h3>Expenses</h3><span class="ct">' + state.expenses.length + ' lines</span></div><div class="pl-tbl" style="margin-top:.8rem"><div class="pl-tr bx hd"><span>Category</span><span>Element</span><span style="text-align:right">Estimated</span><span style="text-align:right">Actual</span></div>';
+    var sorted = state.expenses.slice().sort(function (a, b) { return names.indexOf(a.category) - names.indexOf(b.category); });
+    h += sorted.map(function (e) {
+      return '<div class="pl-tr bx"><div class="cat">' + esc(e.category) + '</div><div class="bc">' + esc(e.name) + '<button type="button" class="pl-x" data-rm-exp="' + e.id + '">Remove</button></div>' +
+        '<input type="number" min="0" inputmode="numeric" data-exp="' + e.id + '" data-k="estimate" value="' + (num(e.estimate) || '') + '" placeholder="0" aria-label="Estimated cost of ' + esc(e.name) + '">' +
+        '<input type="number" min="0" inputmode="numeric" data-exp="' + e.id + '" data-k="actual" value="' + (num(e.actual) || '') + '" placeholder="0" aria-label="Actual cost of ' + esc(e.name) + '"></div>';
+    }).join('') + '<div class="pl-tr bx tot"><div class="cat">Total</div><span></span><b>' + fmt(m.est) + '</b><b>' + fmt(m.act) + '</b></div></div>' +
+      '<div class="pl-sub-h">Add an expense</div><div class="pl-form"><label class="pl-field wide"><span class="label">Expense</span><input type="text" id="pl-e-name" data-keep="e-name" placeholder="e.g. Cake, photographer deposit" autocomplete="off"></label>' +
+      '<label class="pl-field"><span class="label">Estimated (RWF)</span><input type="number" min="0" inputmode="numeric" id="pl-e-est" data-keep="e-est" placeholder="0"></label>' +
+      '<label class="pl-field"><span class="label">Actual (RWF)</span><input type="number" min="0" inputmode="numeric" id="pl-e-act" data-keep="e-act" placeholder="0"></label>' +
+      '<label class="pl-field"><span class="label">Category</span><select id="pl-e-cat">' + names.map(function (n) { return '<option>' + esc(n) + '</option>'; }).join('') + '</select></label>' +
+      '<label class="pl-field"><span class="label">Or a new category</span><input type="text" id="pl-e-newcat" data-keep="e-newcat" placeholder="Optional" autocomplete="off"></label>' +
+      '<button type="button" class="pl-btn wide" id="pl-e-add">+ Add expense</button></div></div>' +
+      '<div class="pl-card full plain"><div class="pl-ch">' + icon('list') + '<h3>Financial notes</h3></div>' + fArea('budgetNotes', 4, 'Deposits, payment deadlines, contributions, balances still due…', 'Financial notes') + '</div></div>';
+    return h;
+  }
+  function secProgress() {
+    var m = money(), conf = state.providers.filter(function (p) { return p.status === 'Confirmed'; }).length;
+    var h = '<h2>Progress</h2><p class="pl-lead">Where each part of the preparation stands.</p><div class="pl-rings">';
+    Object.keys(SECS).forEach(function (k) { var c = countOf(k); h += '<div class="pl-card"><span class="t">' + SECS[k] + '</span>' + ring(pct(c.d, c.n), true) + '<span class="s">' + c.d + ' of ' + c.n + ' tasks</span></div>'; });
+    h += '<div class="pl-card"><span class="t">Providers</span>' + ring(pct(conf, state.providers.length), true) + '<span class="s">' + conf + ' of ' + state.providers.length + ' confirmed</span></div>' +
+      '<div class="pl-card"><span class="t">Budget used</span>' + ring(m.est ? Math.min(100, pct(m.act, m.est)) : 0, true) + '<span class="s">' + fmt(m.act) + ' of ' + fmt(m.est) + ' RWF</span></div></div>';
+    h += '<div class="pl-grid">';
+    Object.keys(SECS).forEach(function (k) {
+      var left = items(k).filter(function (t) { return !isDone(t); });
+      h += '<div class="pl-card"><div class="pl-ch"><h3>Still to do · ' + SECS[k] + '</h3><span class="ct">' + left.length + '</span></div><div class="pl-todo" style="margin-top:.7rem">' +
+        (left.length ? left.map(function (t) { return '<div class="it">' + esc(t.t) + '</div>'; }).join('') : '<p class="pl-empty">All done here.</p>') + '</div></div>';
+    });
+    h += '<div class="pl-card noprint"><div class="pl-ch">' + icon('doc') + '<h3>Print and backup</h3></div><p class="pl-hint" style="margin-top:.6rem">The planner saves in this browser and, when cloud sync is on, to your private Supabase project too. <span id="pl-sync">' + esc(sync.msg) + '</span> Export a backup now and then.</p>' +
+      '<div class="pl-btns"><button type="button" class="pl-btn" data-print="one">Print this section</button><button type="button" class="pl-btn" data-print="all">Print everything</button>' +
+      '<button type="button" class="pl-btn ghost" id="pl-export">Export backup</button><label class="pl-btn ghost" style="cursor:pointer">Import backup<input id="pl-import" type="file" accept="application/json,.json" style="display:none"></label>' +
+      (Object.keys(state.removed).length ? '<button type="button" class="pl-btn ghost" id="pl-restore">Restore removed tasks</button>' : '') + '</div></div></div>';
+    return h;
+  }
+
+  /* ---------- dashboard ---------- */
+  function dayInfo() {
+    var v = state.fields.date; if (!v) return null;
+    var p = v.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2]); if (isNaN(d)) return null;
+    var t = new Date(); t = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+    return { d: d, t: t, days: Math.round((d - t) / 864e5), dow: d.toLocaleDateString('en-GB', { weekday: 'long' }) };
+  }
+  function renderCount() {
+    var el = $('pl-count'); if (!el) return;
+    var i = dayInfo();
+    if (!i) { el.textContent = 'Pick a date and this will count the days and show when to file the declaration.'; return; }
+    var line = '<b>' + i.dow + ' ' + when(i.d) + (state.fields.time ? ', ' + esc(state.fields.time) : '') + '</b>';
+    if (i.days >= 0) {
+      var by = new Date(i.d); by.setDate(by.getDate() - 23);
+      var left = Math.round((by - i.t) / 864e5);
+      line += '<br>File the declaration on IremboGov by <b>' + when(by) + '</b> (23 days before)' + (left < 0 ? '. <span class="warn">That date has passed, so ask the sector whether a later filing is possible.</span>' : left === 0 ? '. <span class="warn">That is today.</span>' : '.');
+      if (i.dow !== 'Thursday') line += '<br><span class="warn">Not a Thursday, so the sector fee is 50,000 RWF.</span>';
+    } else line += '<br>This day has passed.';
+    el.innerHTML = line;
+  }
+  function renderMini() {
+    var el = $('pl-mini'); if (!el) return;
+    var i = dayInfo(), t = totals(), m = money();
+    var b = state.guests.filter(function (g) { return g.side === 'Bonheur'; }).length, d = state.guests.filter(function (g) { return g.side === 'Divine'; }).length;
+    el.innerHTML =
+      '<div class="pl-card"><span class="label">Days to go</span><span class="n">' + (i ? (i.days >= 0 ? i.days : '—') : '—') + '</span><span class="s">' + (i ? (i.days === 0 ? 'Today' : i.days < 0 ? 'Passed' : i.dow) : 'Set the date') + '</span></div>' +
+      '<div class="pl-card"><span class="label">Tasks done</span><span class="n">' + t.d + '<small style="font-size:.55em;color:var(--muted)"> / ' + t.n + '</small></span><span class="s">checklists</span></div>' +
+      '<div class="pl-card"><span class="label">Guests</span><span class="n">' + state.guests.length + '</span><span class="s">B ' + b + ' · D ' + d + '</span></div>' +
+      '<div class="pl-card"><span class="label">Spent</span><span class="n">' + compact(m.act) + '</span><span class="s">of ' + compact(m.est) + ' RWF</span></div>';
+  }
+  function renderDash() {
+    var t = totals();
+    $('pl-dash').innerHTML =
+      '<div class="pl-card pl-ringcard">' + ring(t.p) + '<div><span class="label">Overall progress</span><div class="pl-note" style="margin:.3rem 0 0">' + t.d + ' of ' + t.n + ' tasks done</div></div></div>' +
+      '<div class="pl-card pl-day"><div class="pl-ch">' + icon('cal') + '<h3>The day</h3></div><div class="pl-when">' + fText('date', 'Wedding date', '', 'date') + fText('time', 'Ceremony time', '', 'time') +
+      '<div class="wide">' + fText('location', 'Sector / location', 'Sector and place of the ceremony') + '</div></div><p class="pl-count" id="pl-count"></p></div><div class="pl-mini" id="pl-mini"></div>';
+    renderCount(); renderMini();
+  }
+  function renderTabs() {
+    Object.keys(SECS).forEach(function (k) { var c = countOf(k), e = $('pl-t-' + k); if (e) e.textContent = c.d + '/' + c.n; });
+    var e = $('pl-t-progress'); if (e) e.textContent = totals().p + '%';
+  }
+
+  function render() {
+    if (!root) return;
+    var keep = {}; root.querySelectorAll('[data-keep]').forEach(function (el) { if (el.value) keep[el.getAttribute('data-keep')] = el.value; });
+    renderDash();
+    $('pl-sec-admin').innerHTML = secAdmin(); $('pl-sec-ceremony').innerHTML = secCeremony(); $('pl-sec-outfits').innerHTML = secOutfits();
+    $('pl-sec-budget').innerHTML = secBudget(); $('pl-sec-progress').innerHTML = secProgress();
+    renderTabs();
+    root.querySelectorAll('[data-keep]').forEach(function (el) { var v = keep[el.getAttribute('data-keep')]; if (v) el.value = v; });
+  }
+
+  /* ---------- navigation + print ---------- */
+  function setTop() { var n = $('site-nav'); root.style.setProperty('--pl-top', (n ? n.offsetHeight : 70) + 'px'); }
+  function openTab(name) {
+    root.querySelectorAll('.pl-sec').forEach(function (s) { s.classList.toggle('off', s.getAttribute('data-sec') !== name); });
+    root.querySelectorAll('.pl-tab').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-tab') === name ? 'true' : 'false'); });
+    var act = root.querySelector('.pl-tab[aria-selected="true"]'), tb = root.querySelector('.pl-tabs');
+    if (act && tb) tb.scrollLeft = Math.max(0, act.offsetLeft - 24);
+    try { sessionStorage.setItem(KEY + '-tab', name); } catch (e) {}
+  }
+  function jumpToBar() {
+    var bar = root.querySelector('.pl-bar'), r = bar.getBoundingClientRect(), top = parseFloat(root.style.getPropertyValue('--pl-top')) || 70;
+    if (r.top <= top + 2) window.scrollTo(0, window.scrollY + r.top - top);
+  }
+  function doPrint(mode) {
+    var pm = $('pl-printmenu'); if (pm) pm.open = false;
+    root.classList.toggle('print-all', mode === 'all');
+    var off = function () { root.classList.remove('print-all'); window.removeEventListener('afterprint', off); };
+    window.addEventListener('afterprint', off);
+    setTimeout(function () { window.print(); }, 60);
+  }
+
+  /* ---------- events ---------- */
+  function addTask(key) {
+    var p = key.split(':'), inp = root.querySelector('[data-keep="add-' + p[0] + '-' + p[1] + '"]'); if (!inp) return;
+    var name = inp.value.trim(); if (!name) return;
+    state.custom[p[0]].push({ id: uid(), name: name, g: p[1] }); inp.value = ''; save();
+  }
+  function wire() {
+    root.addEventListener('click', function (e) {
+      var t = e.target.closest('button,input[type=checkbox]'); if (!t) return;
+      var a = function (n) { return t.getAttribute(n); }, has = function (n) { return t.hasAttribute(n); };
+      if (has('data-tab')) { openTab(a('data-tab')); jumpToBar(); return; }
+      if (has('data-print')) { doPrint(a('data-print')); return; }
+      if (has('data-check')) { var id = a('data-check'); if (t.checked) state.done[id] = true; else delete state.done[id]; save(); return; }
+      if (has('data-rm')) {
+        var rid = a('data-rm'), sec = a('data-sec'), ci = state.custom[sec].map(function (c) { return c.id; }).indexOf(rid);
+        if (ci > -1) state.custom[sec].splice(ci, 1); else state.removed[rid] = true;
+        delete state.done[rid]; save(); return;
+      }
+      if (has('data-addg')) { addTask(a('data-addg')); return; }
+      if (has('data-newgroup')) {
+        var s = a('data-newgroup'), inp = root.querySelector('[data-keep="ng-' + s + '"]'), nm = inp.value.trim(); if (!nm) return;
+        state.groups[s].push({ id: 'cg' + uid(), title: nm }); inp.value = ''; save(); return;
+      }
+      if (has('data-rmgroup')) {
+        var q = a('data-rmgroup').split(':');
+        if (!confirm('Remove this list and everything in it?')) return;
+        state.groups[q[0]] = state.groups[q[0]].filter(function (g) { return g.id !== q[1]; });
+        state.custom[q[0]].filter(function (c) { return c.g === q[1]; }).forEach(function (c) { delete state.done[c.id]; });
+        state.custom[q[0]] = state.custom[q[0]].filter(function (c) { return c.g !== q[1]; }); save(); return;
+      }
+      if (has('data-rm-guest')) { var g = a('data-rm-guest'); state.guests = state.guests.filter(function (x) { return x.id !== g; }); save(); return; }
+      if (has('data-rm-agenda')) { var ag = a('data-rm-agenda'); state.agenda = state.agenda.filter(function (x) { return x.id !== ag; }); save(); return; }
+      if (has('data-rm-exp')) { var ex = a('data-rm-exp'); state.expenses = state.expenses.filter(function (x) { return x.id !== ex; }); save(); return; }
+      if (has('data-rm-prov')) { var pv = a('data-rm-prov'); state.providers = state.providers.filter(function (x) { return x.id !== pv; }); save(); return; }
+      if (has('data-rm-opt')) { var op = a('data-rm-opt'); state.options = state.options.filter(function (x) { return x.id !== op; }); save(); return; }
+      switch (t.id) {
+        case 'pl-back': hide(); if (listEl) listEl.hidden = false; window.scrollTo(0, 0); break;
+        case 'pl-g-add':
+          var gn = $('pl-g-name').value.trim(); if (!gn) return;
+          state.guests.push({ id: uid(), name: gn, side: $('pl-g-side').value, witness: $('pl-g-wit').checked }); $('pl-g-name').value = ''; save(); break;
+        case 'pl-a-add':
+          var ai = $('pl-a-item').value.trim(); if (!ai) return;
+          state.agenda.push({ id: uid(), time: $('pl-a-time').value, item: ai }); $('pl-a-item').value = ''; save(); break;
+        case 'pl-p-add':
+          var pr = $('pl-p-role').value.trim(); if (!pr) return;
+          state.providers.push({ id: uid(), role: pr, name: '', contact: '', cost: 0, status: 'To find' }); $('pl-p-role').value = ''; save(); break;
+        case 'pl-o-add':
+          if (!$('pl-o-date').value && !$('pl-o-sector').value.trim()) return;
+          state.options.push({ id: uid(), date: $('pl-o-date').value, sector: $('pl-o-sector').value.trim(), status: $('pl-o-status').value });
+          $('pl-o-date').value = ''; $('pl-o-sector').value = ''; save(); break;
+        case 'pl-e-add':
+          var en = $('pl-e-name').value.trim(); if (!en) return;
+          var nc = $('pl-e-newcat').value.trim();
+          state.expenses.push({ id: uid(), name: en, category: nc || $('pl-e-cat').value, estimate: num($('pl-e-est').value), actual: num($('pl-e-act').value) });
+          ['pl-e-name', 'pl-e-est', 'pl-e-act', 'pl-e-newcat'].forEach(function (i) { $(i).value = ''; }); save(); break;
+        case 'pl-restore': state.removed = {}; save(); break;
+        case 'pl-export':
+          var blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }), url = URL.createObjectURL(blob), l = document.createElement('a');
+          l.href = url; l.download = 'MD-civil-marriage-planner-backup.json'; document.body.appendChild(l); l.click(); l.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 500); break;
+      }
+    });
+    root.addEventListener('input', function (e) {
+      var el = e.target, k = el.getAttribute && el.getAttribute('data-pf'); if (!k) return;
+      state.fields[k] = el.value; persist();
+      if (k === 'date' || k === 'time') { renderCount(); renderMini(); }
+    });
+    root.addEventListener('change', function (e) {
+      var el = e.target;
+      if (el.id === 'pl-import') {
+        var f = el.files[0]; if (!f) return;
+        f.text().then(function (txt) {
+          var inc = JSON.parse(txt);
+          if (!inc || typeof inc !== 'object' || (!inc.guests && !inc.expenses && !inc.done)) throw new Error('bad');
+          if (confirm('Import this backup? It replaces the planner data saved in this browser.')) { state = normalise(inc); save(); }
+        }).catch(function () { alert('That file does not look like a planner backup.'); });
+        return;
+      }
+      var map = [['data-exp', 'expenses'], ['data-prov', 'providers'], ['data-opt', 'options']];
+      for (var i = 0; i < map.length; i++) {
+        if (el.hasAttribute && el.hasAttribute(map[i][0])) {
+          var row = state[map[i][1]].filter(function (r) { return r.id === el.getAttribute(map[i][0]); })[0], k = el.getAttribute('data-k');
+          if (row) { row[k] = (k === 'estimate' || k === 'actual' || k === 'cost') ? num(el.value) : el.value; deferRender(); }
+          return;
+        }
+      }
+    });
+    root.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' || e.target.tagName !== 'INPUT') return;
+      var t = e.target, ids = { 'pl-g-name': 'pl-g-add', 'pl-a-item': 'pl-a-add', 'pl-e-name': 'pl-e-add', 'pl-p-role': 'pl-p-add', 'pl-o-sector': 'pl-o-add' };
+      if (t.hasAttribute('data-addin')) addTask(t.getAttribute('data-addin'));
+      else if (t.hasAttribute('data-newin')) root.querySelector('[data-newgroup="' + t.getAttribute('data-newin') + '"]').click();
+      else if (ids[t.id]) $(ids[t.id]).click();
+    });
+    window.addEventListener('resize', function () { if (root && !root.hidden) setTop(); });
+  }
+
+  /* ---------- hooks used by the MarriageTalks sign-in ---------- */
+  function show() { root.hidden = false; setTop(); render(); var t = 'admin'; try { t = sessionStorage.getItem(KEY + '-tab') || 'admin'; } catch (e) {} openTab(t); window.scrollTo(0, 0); pull(); }
+  function hide() { clearTimeout(tm); if (root) root.hidden = true; if (sync.on && sync.dirty) { push().then(endSync); } else endSync(); }
+  function init() { root = $('planner'); if (!root) return; state = load(); wire(); window.addEventListener('focus', function () { if (root && !root.hidden) pull(); }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+
+  window.CivilPlanner = {
+    attach: function (list) {
+      var ul = list.querySelector('ul'); if (!ul || list.querySelector('.tl-planner')) return;
+      listEl = list;
+      var li = document.createElement('li');
+      li.innerHTML = '<button type="button" class="tl-item tl-planner"><span class="tl-title">Civil Marriage Planning</span><span class="tl-meta">Checklist · Guests · Agenda · Budget</span><span class="tl-go">Open →</span></button>';
+      ul.appendChild(li);
+      li.querySelector('button').addEventListener('click', function () { list.hidden = true; show(); });
+    },
+    hide: hide,
+    setPass: setPass
+  };
 })();
 </script>
 
