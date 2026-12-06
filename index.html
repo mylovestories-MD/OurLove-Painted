@@ -330,6 +330,18 @@ h1, h2, h3, .mono { font-family: var(--mono); font-weight: 300; letter-spacing: 
 .pl-task.done .nm { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--accent); text-decoration-thickness: 1px; }
 .pl-task .pl-x { margin-top: .2rem; }
 
+/* question marks + photos */
+.pl-q { flex: 0 0 auto; width: 1.5rem; height: 1.5rem; margin-top: .1rem; padding: 0; border: 1px solid var(--rule); border-radius: 50%; background: transparent; color: var(--muted); font: 600 .8rem/1 var(--serif); cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
+.pl-q:hover, .pl-q:focus-visible { color: var(--accent); border-color: var(--accent); outline: none; }
+.pl-q.on { background: #8d2c39; border-color: #8d2c39; color: #fbf4ec; }
+.pl-ph { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: .9rem; margin-top: .7rem; }
+.pl-ph figure { margin: 0; display: grid; gap: .4rem; align-content: start; min-width: 0; break-inside: avoid; }
+.pl-ph-open { display: block; padding: 0; border: 1px solid var(--rule); background: var(--pl-card); aspect-ratio: 4 / 5; overflow: hidden; cursor: zoom-in; }
+.pl-ph-open img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pl-ph input[type="text"] { font-size: .9rem; }
+.pl-ph-add { display: inline-block; margin-top: .9rem; cursor: pointer; }
+@media print { #planner .pl-q:not(.on), #planner .pl-ph-add { display: none !important; } }
+
 /* documents table */
 .pl-doc { display: grid; grid-template-columns: minmax(0, 1fr) 5.2rem 5.2rem; align-items: center; }
 .pl-doc > * { padding: .65rem 0; border-top: 1px solid var(--rule); }
@@ -1186,7 +1198,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
       done: obj(s.done), removed: obj(s.removed),
       custom: { admin: arr(c.admin), ceremony: arr(c.ceremony), outfits: arr(c.outfits) },
       groups: { admin: arr(g.admin), ceremony: arr(g.ceremony), outfits: arr(g.outfits) },
-      guests: arr(s.guests), options: arr(s.options),
+      guests: arr(s.guests), options: arr(s.options), q: obj(s.q), photos: arr(s.photos),
       agenda: Array.isArray(s.agenda) ? s.agenda : defAgenda(),
       expenses: Array.isArray(s.expenses) ? s.expenses : defExpenses(),
       providers: Array.isArray(s.providers) ? s.providers : defProviders(),
@@ -1261,7 +1273,78 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
     }
     sync.busy = false;
   }
-  function endSync() { clearTimeout(sync.tm); sync.on = false; sync.ak = sync.ek = null; sync.ver = 0; sync.dirty = false; }
+  function endSync() { clearTimeout(sync.tm); sync.on = false; sync.ak = sync.ek = null; sync.ver = 0; sync.dirty = false; clearPhotos(); }
+
+  /* ---------- photos (venue, dress, suit) ----------
+     Each photo is shrunk, encrypted in the browser and stored in its own row in Supabase.
+     The planner itself only keeps the photo's id and note. */
+  var PHOTO_GROUPS = { venue: 1, dress: 1, suit: 1 }, photoCache = {}, photoBusy = {};
+  function sealBytes(buf) {
+    var iv = crypto.getRandomValues(new Uint8Array(12));
+    return crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, sync.ek, buf).then(function (ct) {
+      var o = new Uint8Array(12 + ct.byteLength); o.set(iv, 0); o.set(new Uint8Array(ct), 12); return b64(o);
+    });
+  }
+  function unsealBytes(t) { var a = unb64(t); return crypto.subtle.decrypt({ name: 'AES-GCM', iv: a.slice(0, 12) }, sync.ek, a.slice(12)); }
+  function shrink(file, q) {
+    return new Promise(function (res, rej) {
+      var url = URL.createObjectURL(file), im = new Image();
+      im.onload = function () {
+        var w = im.naturalWidth, h = im.naturalHeight, k = Math.min(1, 1000 / Math.max(w, h)), c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k));
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+        c.toBlob(function (b) { b ? res(b) : rej(new Error('bad_image')); }, 'image/jpeg', q);
+      };
+      im.onerror = function () { URL.revokeObjectURL(url); rej(new Error('bad_image')); };
+      im.src = url;
+    });
+  }
+  async function addPhotos(gid, files, lab) {
+    if (!sync.on) return;
+    var span = lab && lab.querySelector('span'), added = 0;
+    for (var i = 0; i < files.length; i++) {
+      if (!/^image\//.test(files[i].type)) continue;
+      if (span) span.textContent = 'Uploading ' + (i + 1) + ' of ' + files.length + '…';
+      try {
+        var q = .72, blob = await shrink(files[i], q), text = await sealBytes(await blob.arrayBuffer());
+        while (text.length > 600000 && q > .4) { q -= .1; blob = await shrink(files[i], q); text = await sealBytes(await blob.arrayBuffer()); }
+        var id = 'ph' + uid();
+        await rpc('save_photo', { p_key: sync.ak, p_id: id, p_data: text });
+        photoCache[id] = URL.createObjectURL(blob);
+        state.photos.push({ id: id, g: gid, cap: '' }); added++;
+      } catch (e) {
+        alert(/photo_limit/.test(e.message) ? 'The planner holds up to 80 photos. Remove one to add another.' : /bad_image/.test(e.message) ? 'That file could not be read as a photo.' : 'The photo could not be uploaded. Please check your connection and try again.');
+        break;
+      }
+    }
+    if (added) save(); else if (span) span.textContent = '+ Add photos';
+  }
+  function hydratePhotos() {
+    if (!root) return;
+    root.querySelectorAll('img[data-photo]').forEach(function (im) {
+      var id = im.getAttribute('data-photo');
+      if (photoCache[id]) { im.src = photoCache[id]; return; }
+      if (!sync.on || photoBusy[id]) return;
+      photoBusy[id] = 1;
+      rpc('get_photo', { p_key: sync.ak, p_id: id }).then(unsealBytes).then(function (buf) {
+        photoCache[id] = URL.createObjectURL(new Blob([buf], { type: 'image/jpeg' })); delete photoBusy[id];
+        root.querySelectorAll('img[data-photo="' + id + '"]').forEach(function (x) { x.src = photoCache[id]; });
+      }).catch(function () { delete photoBusy[id]; });
+    });
+  }
+  function clearPhotos() { Object.keys(photoCache).forEach(function (k) { URL.revokeObjectURL(photoCache[k]); }); photoCache = {}; photoBusy = {}; }
+  function photosHtml(g) {
+    var list = state.photos.filter(function (p) { return p.g === g.id; });
+    var h = '<div class="pl-sub-h">Photos</div>';
+    if (list.length) h += '<div class="pl-ph">' + list.map(function (p) {
+      return '<figure><button type="button" class="pl-ph-open" data-open-photo="' + esc(p.id) + '" aria-label="Open photo larger"><img data-photo="' + esc(p.id) + '" alt="' + esc(p.cap || (g.t + ' photo')) + '"></button>' +
+        '<input type="text" data-cap="' + esc(p.id) + '" value="' + esc(p.cap) + '" placeholder="Add a note" aria-label="Note for this photo" autocomplete="off">' +
+        '<button type="button" class="pl-x noprint" data-rm-photo="' + esc(p.id) + '">Remove</button></figure>';
+    }).join('') + '</div>';
+    else h += '<p class="pl-empty">No photos yet.</p>';
+    return h + (sync.on ? '<label class="pl-btn ghost pl-ph-add noprint"><input type="file" accept="image/*" multiple data-photo-in="' + esc(g.id) + '" hidden><span>+ Add photos</span></label>'
+      : '<p class="pl-note noprint">Photos are kept in your private cloud, so they need cloud sync to be switched on.</p>');
+  }
 
   /* ---------- helpers ---------- */
   function $(id) { return document.getElementById(id); }
@@ -1302,15 +1385,16 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
   /* ---------- pieces ---------- */
   function taskRow(t, sec) {
     var d = isDone(t);
-    return '<div class="pl-task' + (d ? ' done' : '') + '"><input type="checkbox" data-check="' + esc(t.id) + '"' + (d ? ' checked' : '') + ' aria-label="' + esc(t.t) + '"><span class="nm">' + esc(t.t) + '</span><button type="button" class="pl-x" data-rm="' + esc(t.id) + '" data-sec="' + sec + '" aria-label="Remove ' + esc(t.t) + '">Remove</button></div>';
+    return '<div class="pl-task' + (d ? ' done' : '') + '"><input type="checkbox" data-check="' + esc(t.id) + '"' + (d ? ' checked' : '') + ' aria-label="' + esc(t.t) + '"><span class="nm">' + esc(t.t) + '</span>' + qBtn(t.id) + '<button type="button" class="pl-x" data-rm="' + esc(t.id) + '" data-sec="' + sec + '" aria-label="Remove ' + esc(t.t) + '">Remove</button></div>';
   }
+  function qBtn(id) { var on = !!state.q[id]; return '<button type="button" class="pl-q' + (on ? ' on' : '') + '" data-q="' + esc(id) + '" aria-pressed="' + on + '" title="' + (on ? 'Marked as a question to check. Tap to clear' : 'Mark as a question to check') + '" aria-label="Question to check">?</button>'; }
   function tasksHtml(list, sec) { return list.length ? list.map(function (t) { return taskRow(t, sec); }).join('') : ''; }
   function addRow(sec, g) {
     return '<div class="pl-add"><input type="text" data-keep="add-' + sec + '-' + g.id + '" data-addin="' + sec + ':' + g.id + '" placeholder="Add to ' + esc(g.t) + '" aria-label="Add a task to ' + esc(g.t) + '"><button type="button" class="pl-btn" data-addg="' + sec + ':' + g.id + '">+ Add</button></div>';
   }
   function stepsHtml(list, sec) {
     return '<div class="pl-steps">' + list.map(function (t, i) {
-      return '<div class="pl-step"><label><input type="checkbox" data-check="' + esc(t.id) + '"' + (isDone(t) ? ' checked' : '') + '><span class="dot">' + (i + 1) + '</span><span class="nm">' + esc(t.t) + '</span></label><button type="button" class="pl-x" data-rm="' + esc(t.id) + '" data-sec="' + sec + '">Remove</button></div>';
+      return '<div class="pl-step"><label><input type="checkbox" data-check="' + esc(t.id) + '"' + (isDone(t) ? ' checked' : '') + '><span class="dot">' + (i + 1) + '</span><span class="nm">' + esc(t.t) + '</span></label>' + qBtn(t.id) + '<button type="button" class="pl-x" data-rm="' + esc(t.id) + '" data-sec="' + sec + '">Remove</button></div>';
     }).join('') + '</div>';
   }
   function docsHtml(g) {
@@ -1388,6 +1472,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
     var body = (g.h ? '<p class="pl-hint">' + g.h + '</p>' : '') + pre;
     if (g.kind === 'steps') body += '<div class="pl-sides"><div>' + main + addRow(sec, g) + '</div><div>' + extra + '</div></div>';
     else body += main + addRow(sec, g) + extra;
+    if (PHOTO_GROUPS[g.id]) body += photosHtml(g);
     return '<div class="pl-card' + (g.w === 'full' ? ' full' : '') + '"><div class="pl-ch">' + icon(g.ic) + '<h3>' + esc(g.t) + '</h3><span class="ct">' + d + '/' + its.length + '</span>' +
       (g.custom ? '<button type="button" class="pl-x" data-rmgroup="' + sec + ':' + g.id + '">Remove list</button>' : '') + '</div><div class="pl-mt"><span style="width:' + p + '%"></span></div>' + body + '</div>';
   }
@@ -1533,6 +1618,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
     $('pl-sec-budget').innerHTML = secBudget(); $('pl-sec-progress').innerHTML = secProgress();
     renderTabs();
     root.querySelectorAll('[data-keep]').forEach(function (el) { var v = keep[el.getAttribute('data-keep')]; if (v) el.value = v; });
+    hydratePhotos();
   }
 
   /* ---------- navigation + print ---------- */
@@ -1572,7 +1658,16 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
       if (has('data-rm')) {
         var rid = a('data-rm'), sec = a('data-sec'), ci = state.custom[sec].map(function (c) { return c.id; }).indexOf(rid);
         if (ci > -1) state.custom[sec].splice(ci, 1); else state.removed[rid] = true;
-        delete state.done[rid]; save(); return;
+        delete state.done[rid]; delete state.q[rid]; save(); return;
+      }
+      if (has('data-q')) { var qi = a('data-q'); if (state.q[qi]) delete state.q[qi]; else state.q[qi] = true; save(); return; }
+      if (has('data-open-photo')) { var pu = photoCache[a('data-open-photo')]; if (pu) window.open(pu, '_blank'); return; }
+      if (has('data-rm-photo')) {
+        var pi = a('data-rm-photo'); if (!confirm('Remove this photo?')) return;
+        state.photos = state.photos.filter(function (x) { return x.id !== pi; });
+        if (photoCache[pi]) { URL.revokeObjectURL(photoCache[pi]); delete photoCache[pi]; }
+        if (sync.on) rpc('delete_photo', { p_key: sync.ak, p_id: pi }).catch(function () {});
+        save(); return;
       }
       if (has('data-addg')) { addTask(a('data-addg')); return; }
       if (has('data-newgroup')) {
@@ -1632,6 +1727,13 @@ footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wr
           if (confirm('Import this backup? It replaces the planner data saved in this browser.')) { state = normalise(inc); save(); }
         }).catch(function () { alert('That file does not look like a planner backup.'); });
         return;
+      }
+      if (el.hasAttribute && el.hasAttribute('data-photo-in')) {
+        var fs = Array.prototype.slice.call(el.files || []), gid = el.getAttribute('data-photo-in'), lab = el.closest('label'); el.value = '';
+        if (fs.length) addPhotos(gid, fs, lab); return;
+      }
+      if (el.hasAttribute && el.hasAttribute('data-cap')) {
+        var ph = state.photos.filter(function (x) { return x.id === el.getAttribute('data-cap'); })[0]; if (ph) { ph.cap = el.value; persist(); } return;
       }
       var map = [['data-exp', 'expenses'], ['data-prov', 'providers'], ['data-opt', 'options']];
       for (var i = 0; i < map.length; i++) {
